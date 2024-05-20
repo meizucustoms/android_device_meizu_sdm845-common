@@ -4,7 +4,7 @@
 //
 
 cc_library_static {
-    name: "librecovery_updater_xiaomi",
+    name: "librecovery_updater_meizu",
     include_dirs: [
         "bootable/deprecated-ota/edify/include",
         "bootable/recovery",
