@@ -78,26 +78,25 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
 # Audio
 PRODUCT_PACKAGES += \
-    android.hardware.audio@6.0-impl:32 \
-    android.hardware.audio.effect@6.0-impl:32 \
+    android.hardware.audio@6.0-impl \
+    android.hardware.audio.effect@6.0-impl \
     android.hardware.audio.service \
-    android.hardware.bluetooth.audio-impl:32 \
-    android.hardware.soundtrigger@2.1-impl:32 \
+    android.hardware.bluetooth.audio-impl \
+    android.hardware.soundtrigger@2.2-impl \
     audio.bluetooth.default \
-    audio.primary.sdm845:32 \
+    audio.primary.sdm845 \
     audio.r_submix.default \
     audio.usbv2.default \
-    libcirrusspkrprot:32 \
-    libhdmiedid:32 \
-    libhfp:32 \
+    libcirrusspkrprot \
+    libhdmiedid \
+    libhfp \
     libqcompostprocbundle \
     libqcomvisualizer \
     libqcomvoiceprocessing \
-    libsndmonitor:32 \
-    libspkrprot:32 \
+    libsndmonitor \
     libtinycompress \
     libvolumelistener \
-    sound_trigger.primary.sdm845:32 \
+    sound_trigger.primary.sdm845 \
     tinymix
 
 PRODUCT_COPY_FILES += \
