@@ -20,6 +20,7 @@ ro.vendor.use_data_netmgrd=true
 
 # Display post-processing
 ro.qualcomm.cabl=0
+ro.surface_flinger.has_wide_color_display=true
 
 # Dex2oat
 dalvik.vm.dex2oat64.enabled=true
