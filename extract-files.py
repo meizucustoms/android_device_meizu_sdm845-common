@@ -134,6 +134,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/mediadrm/libwvdrmengine.so',
     ): blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    'vendor/lib64/sensors.ssc.so': blob_fixup()
+        .sig_replace('4A CD FF 97', '76 00 00 14'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

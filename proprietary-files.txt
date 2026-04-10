@@ -743,7 +743,7 @@ vendor/lib64/libsns_low_lat_stream_stub.so|c1b484d60313b0575acdd6aaeb42a1b0ed672
 vendor/lib64/libsnsdiaglog.so
 vendor/lib64/libssc.so
 vendor/lib64/libssc_default_listener.so|69d28981c8b42f487a61c0d44b190b6d60e84adc|ec883e53a018892d2ec654846d0e9f32b6d5a7ef
-vendor/lib64/sensors.ssc.so
+vendor/lib64/sensors.ssc.so|b7390c84bdebe7acf7c3022214f0e42a5f5ad74d|a75c87e7376b7783bb534576045ec8b7ed0f3c75
 
 # Sensors configs
 vendor/etc/sensors/config/ak991x_dri_0.json
