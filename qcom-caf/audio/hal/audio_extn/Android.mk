@@ -16,7 +16,7 @@ LOCAL_PATH:= $(call my-dir)
 
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libsndmonitor
+LOCAL_MODULE := libsndmonitor_meizu
 LOCAL_MODULE_OWNER := third_party
 LOCAL_VENDOR_MODULE := true
 
@@ -78,7 +78,7 @@ include $(BUILD_SHARED_LIBRARY)
 #--------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libcomprcapture
+LOCAL_MODULE := libcomprcapture_meizu
 LOCAL_MODULE_OWNER := third_party
 LOCAL_VENDOR_MODULE := true
 
@@ -148,7 +148,7 @@ include $(BUILD_SHARED_LIBRARY)
 ifeq ($(strip $(AUDIO_FEATURE_ENABLED_SSR)),true)
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libssrec
+LOCAL_MODULE := libssrec_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
@@ -223,7 +223,7 @@ endif
 #--------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libhdmiedid
+LOCAL_MODULE := libhdmiedid_meizu
 LOCAL_MODULE_OWNER := third_party
 LOCAL_VENDOR_MODULE := true
 
@@ -296,7 +296,7 @@ ifneq ($(filter sdm845 sdm710 sdmshrike msmnile kona lahaina holi lito bengal at
   AUDIO_PLATFORM := msm8974
 endif
 
-LOCAL_MODULE := libspkrprot
+LOCAL_MODULE := libspkrprot_meizu
 LOCAL_MODULE_OWNER := third_party
 LOCAL_VENDOR_MODULE := true
 
@@ -365,7 +365,7 @@ ifneq ($(filter sdm845 sdm710 sdmshrike msmnile kona lahaina holi lito bengal at
   AUDIO_PLATFORM := msm8974
 endif
 
-LOCAL_MODULE := libcirrusspkrprot
+LOCAL_MODULE := libcirrusspkrprot_meizu
 LOCAL_MODULE_OWNER := third_party
 LOCAL_VENDOR_MODULE := true
 
@@ -424,7 +424,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := liba2dpoffload
+LOCAL_MODULE := liba2dpoffload_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
@@ -493,7 +493,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libexthwplugin
+LOCAL_MODULE := libexthwplugin_meizu
 
 LOCAL_VENDOR_MODULE := true
 
@@ -559,7 +559,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libhfp
+LOCAL_MODULE := libhfp_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
@@ -631,7 +631,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libicc
+LOCAL_MODULE := libicc_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
@@ -697,7 +697,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libsynth
+LOCAL_MODULE := libsynth_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
@@ -843,7 +843,7 @@ endif
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := libbatterylistener
+LOCAL_MODULE := libbatterylistener_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
@@ -1036,7 +1036,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE:= libaudiozoom
+LOCAL_MODULE:= libaudiozoom_meizu
 LOCAL_VENDOR_MODULE := true
 
 AUDIO_PLATFORM := $(TARGET_BOARD_PLATFORM)
