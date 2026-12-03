@@ -9,6 +9,7 @@ from extract_utils.fixups_blob import (
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
+    lib_fixup_remove,
     lib_fixups,
     lib_fixups_user_type,
 )
@@ -34,6 +35,10 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    (
+        'libvendor.goodix.hardware.biometrics.fingerprint@2.1',
+        'libwifi-hal-ctrl',
+    ): lib_fixup_remove,
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'com.qualcomm.qti.imscmservice@1.0',
@@ -73,11 +78,77 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libwfdnative.so': blob_fixup()
         .add_needed('libbinder_shim.so')
         .add_needed('libinput_shim.so'),
-    ('vendor/lib/vendor.qti.hardware.fm@1.0_vendor.so', 'vendor/lib64/vendor.qti.hardware.fm@1.0_vendor.so'): blob_fixup()
+    'vendor/lib64/vendor.qti.hardware.fm@1.0_vendor.so': blob_fixup()
         .add_needed('libhidlbase_shim.so')
         .add_needed('libbase_shim.so'),
     'vendor/bin/pm-service': blob_fixup()
         .add_needed('libutils-v33.so'),
+    (
+        'vendor/lib/libarcsoft_aiscenedetection.so',
+        'vendor/lib/libarcsoft_dualcam_refocus.so',
+        'vendor/lib/libarcsoft_hdr_detection.so',
+        'vendor/lib/libarcsoft_low_light_hdr.so',
+        'vendor/lib/libarcsoft_makeup.so',
+        'vendor/lib/libdualcam_optical_zoom_control.so',
+        'vendor/lib/libdualcam_video_optical_zoom.so',
+        'vendor/lib/libmms_gyro_vstab.so',
+        'vendor/lib/libmms_gyro_vstab_auth.so',
+        'vendor/lib/libmms_hal_vstab.so',
+        'vendor/lib/libmms_warper_vstab.so',
+        'vendor/lib64/hw/fingerprint.goodix.sdm845.so',
+        'vendor/lib64/libgf_ca.so',
+        'vendor/lib64/libgf_hal.so',
+        'vendor/lib64/libgoodixhwfingerprint.so',
+    ): blob_fixup()
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    (
+        'vendor/lib64/hw/fingerprint.goodix.sdm845.so',
+        'vendor/lib64/libgoodixhwfingerprint.so',
+    ): blob_fixup()
+        .remove_needed('libkeystore_binder.so')
+        .remove_needed('libsoftkeymaster.so'),
+    'vendor/lib/soundfx/libequalizerMz.so': blob_fixup()
+        # Linked but unused
+        .remove_needed('libaudioclient.so')
+        .remove_needed('libmedia.so'),
+    (
+        'vendor/lib/libmms_hal_vstab.so',
+        'vendor/lib/libmms_warper_vstab.so',
+    ): blob_fixup()
+        .add_needed('libui_shim.so')
+        .remove_needed('libandroid.so'),
+    'vendor/lib/camera/components/com.inv.node.eis.so': blob_fixup()
+        .binary_regex_replace(b'system/etc/vstab_db_0_1080p_video_30fps.config',
+                              b'vendor/etc/vstab_db_0_1080p_video_30fps.config')
+        .binary_regex_replace(b'system/etc/vstab_db_0_1080p_video_60fps.config',
+                              b'vendor/etc/vstab_db_0_1080p_video_60fps.config')
+        .binary_regex_replace(b'system/etc/vstab_db_0_4k_video_30fps.config',
+                              b'vendor/etc/vstab_db_0_4k_video_30fps.config')
+        .binary_regex_replace(b'system/etc/vstab_db_0_720p_video_30fps.config',
+                              b'vendor/etc/vstab_db_0_720p_video_30fps.config')
+        .binary_regex_replace(b'system/etc/vstab_db_1_1080p_video_30fps.config',
+                              b'vendor/etc/vstab_db_1_1080p_video_30fps.config')
+        .binary_regex_replace(b'system/etc/vstab_db_1_720p_video_30fps.config',
+                              b'vendor/etc/vstab_db_1_720p_video_30fps.config'),
+    'vendor/lib/soundfx/liblivemusicMz.so': blob_fixup()
+        .add_needed('liblog.so'),
+    (
+        'vendor/lib/hw/camera.qcom.so',
+        'vendor/lib64/libfastcvdsp_stub.so',
+        'vendor/lib64/libscveBlobDescriptor_stub.so',
+        'vendor/lib64/libscveCommon.so',
+        'vendor/lib64/libscveCommon_stub.so',
+        'vendor/lib64/libscveObjectTracker_stub.so',
+        'vendor/lib64/libsns_low_lat_stream_stub.so',
+        'vendor/lib64/libssc_default_listener.so',
+    ): blob_fixup()
+        .clear_symbol_version('remote_handle64_close')
+        .clear_symbol_version('remote_handle64_invoke')
+        .clear_symbol_version('remote_handle64_open')
+        .clear_symbol_version('remote_handle_close')
+        .clear_symbol_version('remote_handle_invoke')
+        .clear_symbol_version('remote_handle_open')
+        .clear_symbol_version('remote_register_buf'),
     ('vendor/lib64/libwvhidl.so', 'vendor/lib64/mediadrm/libwvdrmengine.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
 }  # fmt: skip
