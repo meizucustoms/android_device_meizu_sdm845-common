@@ -84,18 +84,18 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-impl \
     android.hardware.soundtrigger@2.2-impl \
     audio.bluetooth.default \
-    audio.primary.sdm845 \
+    audio.primary.meizu \
     audio.r_submix.default \
     audio.usbv2.default \
-    libcirrusspkrprot \
-    libhdmiedid \
-    libhfp \
-    libqcompostprocbundle \
-    libqcomvisualizer \
-    libqcomvoiceprocessing \
-    libsndmonitor \
+    libcirrusspkrprot_meizu \
+    libhdmiedid_meizu \
+    libhfp_meizu \
+    libqcompostprocbundle_meizu \
+    libqcomvisualizer_meizu \
+    libqcomvoiceprocessing_meizu \
+    libsndmonitor_meizu \
     libtinycompress \
-    libvolumelistener \
+    libvolumelistener_meizu \
     sound_trigger.primary.sdm845 \
     tinymix
 
