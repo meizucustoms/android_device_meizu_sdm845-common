@@ -1,5 +1,9 @@
 # Common proprietary files - from Meizu/meizu_16th_CN/16th:8.1.0/OPM1.171019.026/1594833800:user/release-keys (Flyme 8.1.9.0A), unless pinned
 
+# Current blobs with ELF checks disabled:
+# libmms_hal_vstab: unresolved libgcc intrinsics (__aeabi_dsub, __aeabi_f2d, __aeabi_l2f, __aeabi_ldivmod, __aeabi_ui2d, __aeabi_ul2d, __aeabi_ul2f, __aeabi_uldivmod)
+# libmms_warper_vstab: unresolved libgcc intrinsic (__aeabi_uldivmod)
+
 # ACDB
 vendor/etc/acdbdata/MTP/MTP_Bluetooth_cal.acdb
 vendor/etc/acdbdata/MTP/MTP_Codec_cal.acdb
@@ -68,10 +72,10 @@ vendor/firmware/cs35l41-dsp1-spk-prot-right.wmfw
 # Audio FX modules
 system/etc/permissions/audiosphere.xml
 system/framework/audiosphere.jar
-sytsem/lib/soundfx/libbassboostMz.so:vendor/lib/soundfx/libbassboostMz.so
-sytsem/lib/soundfx/libequalizerMz.so:vendor/lib/soundfx/libequalizerMz.so
-sytsem/lib/soundfx/liblivemusicMz.so:vendor/lib/soundfx/liblivemusicMz.so
-sytsem/lib/soundfx/libvirtualizerMz.so:vendor/lib/soundfx/libvirtualizerMz.so
+system/lib/soundfx/libbassboostMz.so:vendor/lib/soundfx/libbassboostMz.so
+system/lib/soundfx/libequalizerMz.so:vendor/lib/soundfx/libequalizerMz.so
+system/lib/soundfx/liblivemusicMz.so:vendor/lib/soundfx/liblivemusicMz.so
+system/lib/soundfx/libvirtualizerMz.so:vendor/lib/soundfx/libvirtualizerMz.so
 vendor/lib/soundfx/libasphere.so
 vendor/lib/soundfx/libshoebox.so
 vendor/lib64/soundfx/libasphere.so
@@ -81,13 +85,8 @@ vendor/lib64/soundfx/libshoebox.so
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|3cb9cb71179cf088919965d022c36f921879ab23
 vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc|a979981c55f3dcaf6cf2212e71b901ca4d58b959
 vendor/lib/btaudio_offload_if.so|622fc26c4802e179e84789c83334154fe1cd247f
-vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so
 vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so|beb85dabe6c599af5e12f0a8ddf5942f814524f8
-vendor/lib/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so
-vendor/lib/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so
 vendor/lib/libbluetooth_audio_session_qti.so|7f6e7e4db9e2974c1ce81ba246bbbf6049a87d91
-vendor/lib/libbtnv.so
-vendor/lib/vendor.qti.hardware.bluetooth_sar@1.0.so
 vendor/lib64/btaudio_offload_if.so|36d90d3479517b3b334538be3305dc0e0f84f7ac
 vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so|7afeba62c71ab4b0b122890354c2ef92b15aefb9
 vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so|b469b784cd35aa7afeaba7e948a41537b0c09334
@@ -97,19 +96,10 @@ vendor/lib64/libbluetooth_audio_session_qti.so|71c51df64c0d82d3b066895871a2ef531
 vendor/lib64/libbtnv.so|7f74ce8f5933609979bea0f7210c9a1c46cf073a
 vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so|1b8ea7096ded35acef0bbc1a25840c0b1c12be04
 
-# Bluetooth (flyme)
-#vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
-#vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc
-#vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
-#vendor/lib64/com.qualcomm.qti.ant@1.0_vendor.so
-#vendor/lib64/libbtnv.so
-#vendor/lib64/vendor.qti.hardware.fm@1.0_vendor.so
-#vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so
-#vendor/lib/com.qualcomm.qti.ant@1.0_vendor.so
-#vendor/lib/libbtnv.so
-#vendor/lib/vendor.qti.hardware.fm@1.0_vendor.so
-
 # Camera
+system/etc/vstab_db_0_1080p_video_30fps.config:vendor/etc/vstab_db_0_1080p_video_30fps.config
+system/etc/vstab_db_0_4k_video_30fps.config:vendor/etc/vstab_db_0_4k_video_30fps.config
+system/etc/vstab_db_0_720p_video_30fps.config:vendor/etc/vstab_db_0_720p_video_30fps.config
 vendor/etc/camera/camxoverridesettings.txt
 vendor/lib/camera/com.qti.eeprom.truly_cmb433.so
 vendor/lib/camera/com.qti.sensor.imx318.so
@@ -146,7 +136,7 @@ vendor/lib/camera/components/com.arcsoft.node.lowlighthdr.so
 vendor/lib/camera/components/com.arcsoft.node.picauto.so
 vendor/lib/camera/components/com.arcsoft.node.realtimebokeh.so
 vendor/lib/camera/components/com.arcsoft.node.smoothtransition.so
-vendor/lib/camera/components/com.inv.node.eis.so
+vendor/lib/camera/components/com.inv.node.eis.so|e63b40ab2935b9eba8ed3f465f46990414bec534|7253fc3638686ff26ced5d022d24adb61e69de76
 vendor/lib/camera/components/com.qti.camx.chiiqutils.so
 vendor/lib/camera/components/com.qti.eisv2.so
 vendor/lib/camera/components/com.qti.eisv3.so
@@ -179,21 +169,30 @@ vendor/lib/camera/fdconfigpreviewlite.bin
 vendor/lib/camera/fdconfigvideo.bin
 vendor/lib/camera/fdconfigvideolite.bin
 vendor/lib/camera/sensors.hal.tof.so
-vendor/lib/hw/camera.qcom.so
+vendor/lib/hw/camera.qcom.so|6592784a2b842a5b580e056ec9c504f4e078af5b|6981c597440256a226d4947532686f42b3ac3cdb
 vendor/lib/hw/com.qti.chi.override.so
-vendor/lib/libarcsoft_aiscenedetection.so
+vendor/lib/libSensorManagerHAL.so
+vendor/lib/libarcsoft_aiscenedetection.so|217070b8d3517ee57f97de4e94cb3cb449815712|6880c66b85d50262b246610d5c89ee1bd0eae453
 vendor/lib/libarcsoft_beautyshot.so
-vendor/lib/libarcsoft_dualcam_refocus.so
-vendor/lib/libarcsoft_hdr_detection.so
+vendor/lib/libarcsoft_dualcam_refocus.so|0fe607c8707f187b7dc50bedcc5c9a3fc38bb84a|9550683f51082adc4e3b89508857bf7b47ee97e3
+vendor/lib/libarcsoft_hdr_detection.so|a1ca21e7fe7d8f09a742cc83708da4df2d781018|39722d8be200984a220600a8baeff5050f65e1cb
 vendor/lib/libarcsoft_high_dynamic_range.so
-vendor/lib/libarcsoft_low_light_hdr.so
-vendor/lib/libarcsoft_makeup.so
+vendor/lib/libarcsoft_low_light_hdr.so|064a306415dd0045acf12d5f809d08db36845e4c|80226550ada16ed5a5fef6a9491d2fb9e5f83c86
+vendor/lib/libarcsoft_makeup.so|1ba99d6e86c56a7b7c7988bdec36f1e3c265591f|ab930c9db3031347974aba9b9351b247c8b8ec35
 vendor/lib/libcamxfdalgov7.so
 vendor/lib/libcamxfdengine.so
 vendor/lib/libcamxstatscore.so
 vendor/lib/libcamxtintlessalgo.so
 vendor/lib/libcom.qti.chinodeutils.so
+vendor/lib/libdualcam_optical_zoom_control.so|1245d2a216fd8d4217c2e6890d718d9d7404cbe3|f8316d469934aaf7dad04adb9f66d91af2564504
+vendor/lib/libdualcam_video_optical_zoom.so|966a25acaf830f3fafd14f47f211d363fb120156|01f8a9644f0d4891f6bf3afa220c54d4c4d0b6ed
+vendor/lib/libmms_gyro_vstab.so|3031978618da738bf8adef45a82388d8e35e0a14|56bb86d1093f84049b804ee1681f66908bd4092b
+vendor/lib/libmms_gyro_vstab_auth.so|f317a065ac08f3a1dabe2a7256d49ec43baa7b9e|345c8b01df066dcb1c54f8ebacbbf1277b4e0b19
+vendor/lib/libmms_hal_vstab.so;DISABLE_CHECKELF|56df3d1b70fd85f826ffc1b7b89ce3f05f6c6404|a626a0a94dd7b608f53bb4bc6be4926ea264d757
+vendor/lib/libmms_warper_vstab.so;DISABLE_CHECKELF|cdacc3f64681f1d4c6a667fa9724cfa6f805e544|9c6cbb09aa92cef9160a4a6f0a46baf8ffc4a820
 vendor/lib/libmpbase.so
+vendor/lib/libremosaic_daemon.so
+vendor/lib/libremosaiclib.so
 
 # Camera firmware
 vendor/firmware/CAMERA_ICP.elf
@@ -272,18 +271,9 @@ vendor/lib64/vendor.qti.hardware.data.qmi@1.0.so|4ca1fb1558ba36b64245dacb4200c30
 vendor/lib64/vendor.qti.latency@2.0.so|2f519fc5779fd8a5c6dbb0817547a0382644cc0c
 
 ## Display (HDR) - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
-vendor/lib/libhdr_tm.so|1e8a647523db0a09c9587a77f1f7b132a03c2354
 vendor/lib64/libhdr_tm.so|7ac38563480eab0583cb440e667a44cfa596167a
 
 ## Display (SDM) - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
-vendor/lib/libdisplayqos.so|7b83c36716bae758c71d34b85401d7d77afa2c23
-vendor/lib/libqseed3.so|ea8d3775ab13c9ebfcdc2a02e60f56cc49a9d695
-vendor/lib/libsdedrm.so|b11f16f16cdeaecb492b7ff2274cc02bd604bf0f
-vendor/lib/libsdm-color.so|a18425c4e29bf76f25145d8f839108886283a45f
-vendor/lib/libsdm-diag.so|52c1b843b733165284445b00cb8525063994f502
-vendor/lib/libsdm-disp-vndapis.so|8f433d5996f90c584530ed5a6eba504c3b4cc2b1
-vendor/lib/libsdmextension.so|872876273741968fda9006853979d9da1accc4fb
-vendor/lib/libtinyxml2_1.so|f00b8f6218271d57fd1fb67b192db956e42e66fb
 vendor/lib64/libdisplayqos.so|c3d45315871e402053dd1f353e9bde5cbf757277
 vendor/lib64/libqseed3.so|f5990f19a99ec5f33b5a262493c4e642a1429f69
 vendor/lib64/libsdedrm.so|5113b02d32b886281a790c8c323498195ec780f8
@@ -298,14 +288,6 @@ vendor/bin/hw/vendor.display.color@1.0-service|a9d360976833d863f74df381298de696d
 vendor/bin/mm-pp-dpps|e825298dc12603df29c35aa6ad86fd0d0a7646a2
 vendor/bin/ppd|8b60669c32f091dd5832579892c91dc3eb0e8130
 vendor/etc/init/vendor.display.color@1.0-service.rc|5ad673f879b3685a0e79b5633437e5499cb94f48
-vendor/lib/libdisp-aba.so|9271ecfa4d389d99bc592ab2a460eacef7515836
-vendor/lib/vendor.display.color@1.0.so|640ab2b9c2f0077634ed74263c5558076d431203
-vendor/lib/vendor.display.color@1.1.so|732531bbea59f5c1a90f409350d290607189c47f
-vendor/lib/vendor.display.color@1.2.so|f1ea074c629f1fc27000efb44617f7e8386b12d4
-vendor/lib/vendor.display.color@1.3.so|1467fbb9cbbb331da846fd2bcc3e644b55723bd5
-vendor/lib/vendor.display.color@1.4.so|3b7f6a489f66b2cc8b3e5a467b9fe3f95a59c775
-vendor/lib/vendor.display.color@1.5.so|e97e31b9567f9a6f9031063d2356e7391ba719e3
-vendor/lib/vendor.display.postproc@1.0.so|251c33b11743f5e24ca220b220da367996f3077b
 vendor/lib64/libdisp-aba.so|e76d6756cbb0532bc83ff98a06c4ca02fecdd8fe
 vendor/lib64/vendor.display.color@1.0.so|253cd210899ea79133c7b7b9d31429e4a8d43c32
 vendor/lib64/vendor.display.color@1.1.so|fe9b373785571bb890db27523b804dc7d4411bca
@@ -331,7 +313,7 @@ system_ext/lib64/libdpmtcm.so|57b6c42d581305d8ef16aa127cd4cd1672d2e7f1
 system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk|1850acd0249751c5bcfba2e0bebcbe52c766a79c
 vendor/bin/dpmQmiMgr|2da835936abc23f39903e68a63c5e7303edac1e7
 vendor/etc/init/dpmQmiMgr.rc|1538743661a5c48c15cd105beaad20f72953885a
-vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so|3a407eb9cfe4bda97d793d0b671389aee7afe48f
+vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so;MODULE_SUFFIX=_vendor|3a407eb9cfe4bda97d793d0b671389aee7afe48f
 vendor/lib64/libdpmqmihal.so|2656dc27e2da38a482d639701647520d259ff50b
 
 # DRM
@@ -343,7 +325,6 @@ vendor/lib/libQSEEComAPI.so
 vendor/lib/libStDrvInt.so
 vendor/lib/libcppf.so
 vendor/lib/libdrmfs.so
-vendor/lib/libdrmtime.so
 vendor/lib/libqisl.so
 vendor/lib/librpmb.so
 vendor/lib/libspl.so
@@ -363,9 +344,6 @@ vendor/lib64/libtzdrmgenprov.so
 
 ## DRM - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/etc/init/qseecomd.rc|e11b6064bf2ed2367d2cb7dd7832e64bfc8584ae
-vendor/lib/libSecureUILib.so
-vendor/lib/libsecureui.so
-vendor/lib/libsecureui_svcsock.so
 vendor/lib64/libSecureUILib.so|ef22c12b87f32f133fd7f6e06f3c854f8d522897
 vendor/lib64/libcpion.so|b29694b5a85b56669e390dcc4b58f5b21c1ccc91
 vendor/lib64/libsecureui.so|d22514488722a31593e41e9f001d8d7f2d0c5696
@@ -380,27 +358,21 @@ vendor/lib64/hw/vendor.qti.esepowermanager@1.0-impl.so|0210eedb323d2d08e676c0318
 vendor/lib64/vendor.qti.esepowermanager@1.0.so|f54548d8a5edc727bf23a09ff4068bc31e581008
 
 # Fingerprint
-vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so
-vendor/lib64/hw/fingerprint.syna.so:vendor/lib64/hw/fingerprint.syna.sdm845.so
-vendor/lib64/libgf_ca.so
-vendor/lib64/libgf_hal.so
-vendor/lib64/libgoodixhwfingerprint.so
+#vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so
+#vendor/lib64/hw/fingerprint.syna.so:vendor/lib64/hw/fingerprint.syna.sdm845.so
+#vendor/lib64/libgf_ca.so
+#vendor/lib64/libgf_hal.so
+#vendor/lib64/libgoodixhwfingerprint.so
 
 ## FM - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
--product/lib/vendor.qti.hardware.fm@1.0.so:system_ext/lib/vendor.qti.hardware.fm@1.0.so
--product/lib64/vendor.qti.hardware.fm@1.0.so:system_ext/lib64/vendor.qti.hardware.fm@1.0.so|e0dca50dce6d1d6588e502c1a576a3ca3be7779a
-system/lib/fm_helium.so:system_ext/lib/fm_helium.so
-system/lib/libfm-hci.so:system_ext/lib/libfm-hci.so
+product/lib64/vendor.qti.hardware.fm@1.0.so:system_ext/lib64/vendor.qti.hardware.fm@1.0.so|e0dca50dce6d1d6588e502c1a576a3ca3be7779a
 system/lib64/fm_helium.so:system_ext/lib64/fm_helium.so|73916d530344146a1c36ad1dfadece45828bb87a
 system/lib64/libfm-hci.so:system_ext/lib64/libfm-hci.so|f9cedc9f24f76a17ce92cce56c7c00451afcb79d
-vendor/lib/hw/vendor.qti.hardware.fm@1.0-impl.so
-vendor/lib/vendor.qti.hardware.fm@1.0.so
 vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so|edbe696265de547d8f56570f29bd7fee4e3dbc1f
-vendor/lib64/vendor.qti.hardware.fm@1.0.so|e14abd3a8413ccfac55339ad03b592bfe642b833
+vendor/lib64/vendor.qti.hardware.fm@1.0.so;MODULE_SUFFIX=_vendor|e14abd3a8413ccfac55339ad03b592bfe642b833
 
 # Gatekeeper
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
-vendor/lib/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
 ## Gatekeeper - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
@@ -409,7 +381,7 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti|1e405ee7b305ae0b2df850
 ## GNSS - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/hw/android.hardware.gnss@2.0-service-qti|1f4a3cd823f19eb8a6f12a725506b6fa5d661ad7
 vendor/bin/loc_launcher|bb84609e1beee17b3adc24032446f851bc0fd015
-vendor/bin/lowi-server|9384711a691ca8100b31f543213d84ad65bc473c
+vendor/bin/lowi-server;DISABLE_CHECKELF|9384711a691ca8100b31f543213d84ad65bc473c
 vendor/bin/mlid|57a173eb230e6590810a0114f44ce1f591480ce7
 vendor/bin/slim_daemon|ed70d0299e05f199831bc115769d9b7e6d1b0dfa
 vendor/bin/xtra-daemon|73d24d8e31a65fb1f1d1bb99be807e1adcf71af4
@@ -420,38 +392,6 @@ vendor/etc/init/android.hardware.gnss@2.0-service-qti.rc|488262f63723c789ea9aaed
 -vendor/etc/vintf/manifest/android.hardware.gnss@2.0-service-qti.xml|8d7eafd68db9bbe7ec7a5c4d547f026869766081
 -vendor/etc/vintf/manifest/vendor.qti.gnss@3.0-service.xml|9b2f6691d6c224bcb9ab9a0d57adfb9e52f1b53e
 vendor/etc/xtra_root_cert.pem|f55a31ec4d9cf8ce2724acadecf00c779f8767db
-vendor/lib/hw/android.hardware.gnss@2.0-impl-qti.so
-vendor/lib/hw/vendor.qti.gnss@3.0-impl.so
-vendor/lib/libaoa.so
-vendor/lib/libbatching.so
-vendor/lib/libcacertclient.so
-vendor/lib/libdataitems.so
-vendor/lib/libgdtap.so
-vendor/lib/libgeofencing.so
-vendor/lib/libgnss.so
-vendor/lib/libgnsspps.so
-vendor/lib/libgps.utils.so
-vendor/lib/libizat_client_api.so
-vendor/lib/libizat_core.so
-vendor/lib/libjnihelper.so
-vendor/lib/liblbs_core.so
-vendor/lib/libloc_api_v02.so
-vendor/lib/libloc_core.so
-vendor/lib/liblocation_api.so
-vendor/lib/liblocationservice.so
-vendor/lib/liblocationservice_glue.so
-vendor/lib/liblowi_client.so
-vendor/lib/liblowi_wifihal.so
-vendor/lib/libminksocket.so
-vendor/lib/libslimclient.so
-vendor/lib/libxtadapter.so
-vendor/lib/vendor.qti.gnss@1.0.so
-vendor/lib/vendor.qti.gnss@1.1.so
-vendor/lib/vendor.qti.gnss@1.2.so
-vendor/lib/vendor.qti.gnss@2.0.so
-vendor/lib/vendor.qti.gnss@2.1.so
-vendor/lib/vendor.qti.gnss@3.0-service.so
-vendor/lib/vendor.qti.gnss@3.0.so
 vendor/lib64/hw/android.hardware.gnss@2.0-impl-qti.so|85098a3429dcc0943aea87d76f112f4bdd4361ff
 vendor/lib64/hw/vendor.qti.gnss@3.0-impl.so|892bfd81ae1974e915e643b47a4ffea7f83a20ad
 vendor/lib64/libaoa.so|015c5a1700ca8c95365a60f48e04329ea83c7258
@@ -485,13 +425,14 @@ vendor/lib64/vendor.qti.gnss@2.0.so|9c84aefbc31f5d001148f91041483b61d9c4adf9
 vendor/lib64/vendor.qti.gnss@2.1.so|55ec661c8e9f52e373098d65b0ad2100473ad369
 vendor/lib64/vendor.qti.gnss@3.0-service.so|51e7a189e56e4329ea28f49fae52dcc27fac23d4
 vendor/lib64/vendor.qti.gnss@3.0.so|00bf10ebe87ad3268443c844c2a2dea54bf743dd
+vendor/lib64/vendor.qti.hardware.cacert@1.0.so|e3642596bd6d801c388698b02728214b8ec807aa
 
 ## Graphics (Adreno) - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
 vendor/lib/egl/eglSubDriverAndroid.so|cc5acc02889131a29b624b4c19ab90b8273f393d
-vendor/lib/egl/libEGL_adreno.so|ae30bbf20dc911308407da99cb263e8de6b2eecb
+vendor/lib/egl/libEGL_adreno.so;SYMLINK=vendor/lib/libEGL_adreno.so|ae30bbf20dc911308407da99cb263e8de6b2eecb
 vendor/lib/egl/libGLESv1_CM_adreno.so|b94ba8188a14dd262abac1b8d667bce3319cf344
-vendor/lib/egl/libGLESv2_adreno.so|fc0454b2c9d9997f9b7f0b320482fac6db5cab2c
-vendor/lib/egl/libq3dtools_adreno.so|2ac81ee05dd4afb34ef6e56342ee1757f2db1409
+vendor/lib/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib/libGLESv2_adreno.so|fc0454b2c9d9997f9b7f0b320482fac6db5cab2c
+vendor/lib/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib/libq3dtools_adreno.so|2ac81ee05dd4afb34ef6e56342ee1757f2db1409
 vendor/lib/egl/libq3dtools_esx.so|86bab4e474d680accbc76582c9905fe6824f702d
 vendor/lib/libC2D2.so|267be7bd6768fa3b9bed2b9a42062cb5a77ca59b
 vendor/lib/libCB.so|c4c8fbcb73a48aa1dc14a453b47ed7f1223bb933
@@ -503,12 +444,11 @@ vendor/lib/libgpudataproducer.so|c8623c9b2e8f330e7f5e77e5d435677719bf5688
 vendor/lib/libgsl.so|777dab024670cceb8c60054cfadcccef33151640
 vendor/lib/libllvm-glnext.so|a20bdbe458c401e9c1726f475f50fb52f9f6fa12
 vendor/lib/libllvm-qcom.so|063963a7d6dfa90c6fa2cbca55943b23a870e02a
-vendor/lib/libpvr.so|9d7e50e1deb16ef03e05141e1babcc49160f840c
 vendor/lib64/egl/eglSubDriverAndroid.so|cd1cb25bfd16f15e0d7c6495493359838a1b6e96
-vendor/lib64/egl/libEGL_adreno.so|96a44c8e3c18c534eb1f333956541955e9f5bd7e
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|96a44c8e3c18c534eb1f333956541955e9f5bd7e
 vendor/lib64/egl/libGLESv1_CM_adreno.so|e2e8a079e680bf92f686fb79146651c158f6e130
-vendor/lib64/egl/libGLESv2_adreno.so|ba9e5618266e50a4d2ef723756e08979e0b4d12b
-vendor/lib64/egl/libq3dtools_adreno.so|046be35d03cbea2c73a1339eefa1bffc87ab6ebc
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|ba9e5618266e50a4d2ef723756e08979e0b4d12b
+vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|046be35d03cbea2c73a1339eefa1bffc87ab6ebc
 vendor/lib64/egl/libq3dtools_esx.so|fe5b3f2dabe3b927544d109ac7d7926d8e3275d6
 vendor/lib64/libC2D2.so|6fb775e393ce7161b30e3a71fa0f320e86374425
 vendor/lib64/libCB.so|bfb47fec90627dd68df536dbb4734453ebae1cf6
@@ -522,16 +462,18 @@ vendor/lib64/libllvm-glnext.so|c11e3f0f5b6d21d1badcca3bc8cac947c781deeb
 vendor/lib64/libllvm-qcom.so|a80c58c8f316af15a7a2d089536f824836f6c056
 vendor/lib64/libpvr.so|ac4805ba7a7c78570a60340d01248d258046e456
 
+# Graphics (Adreno firmware)
+vendor/firmware/a630_gmu.bin
+
 ## Graphics (Adreno firmware) - from Meizu/meizu_16thPlus_CN/16thPlus:8.1.0/OPM1.171019.026/1595524937:user/release-keys
+vendor/firmware/a630_zap.b00|b0a2210cc7efb8747f859d832c79a6f9dfce414f
+vendor/firmware/a630_zap.b01|75d6a25766cfe54f7a655250238c0254040086c2
 vendor/firmware/a630_zap.b02|abd4b7813092af56d39a25b1823f9583a37384b6
+vendor/firmware/a630_zap.elf|c433834ffa70372dfac1049896a138c71bfa9db4
 vendor/firmware/a630_zap.mdt|2546382d177ccf5914af19c41fff21c47d730bae
 
 ## Graphics (Adreno firmware) - from OnePlus/OnePlus6/OnePlus6:11/RKQ1.201217.002/2109171635:user/release-keys
-vendor/firmware/a630_gmu.bin|bded0703f319913a284c9e9804f12922e4569906
 vendor/firmware/a630_sqe.fw|6526cbb24d614dd67dc18e3c80d5c4374a0b3f63
-vendor/firmware/a630_zap.b00|b0a2210cc7efb8747f859d832c79a6f9dfce414f
-vendor/firmware/a630_zap.b01|75d6a25766cfe54f7a655250238c0254040086c2
-vendor/firmware/a630_zap.elf|c433834ffa70372dfac1049896a138c71bfa9db4
 
 ## Graphics (Vulkan) - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
 vendor/lib/hw/vulkan.adreno.so|b2680e5b899d75fa3f82b457635e15c6998202a4
@@ -549,8 +491,8 @@ product/lib64/lib-imsvideocodec.so:system_ext/lib64/lib-imsvideocodec.so|48da701
 product/lib64/lib-imsvt.so:system_ext/lib64/lib-imsvt.so|df2c3dabb854d10fa50d6938540bef3101446926
 product/lib64/lib-imsvtextutils.so:system_ext/lib64/lib-imsvtextutils.so|219d6239a154ee727b50f8fa52d382783dd49f74
 product/lib64/lib-imsvtutils.so:system_ext/lib64/lib-imsvtutils.so|b566407a5a8c1be3550b49cdd6a81a7ef0af4974
-product/lib64/libimscamera_jni.so:system_ext/lib64/libimscamera_jni.so|6dbbae3b91430da01169c73fd3da3197ff3b8357
-product/lib64/libimsmedia_jni.so:system_ext/lib64/libimsmedia_jni.so|cc467b9499ab4c6548b0eb82c83049a8cd160feb
+product/lib64/libimscamera_jni.so:system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so|6dbbae3b91430da01169c73fd3da3197ff3b8357
+product/lib64/libimsmedia_jni.so:system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so|cc467b9499ab4c6548b0eb82c83049a8cd160feb
 product/lib64/vendor.qti.hardware.radio.ims@1.0.so:system_ext/lib64/vendor.qti.hardware.radio.ims@1.0.so|49963c7bb78c0e086039d69c40fe0c80cc480b2c
 product/lib64/vendor.qti.hardware.radio.ims@1.1.so:system_ext/lib64/vendor.qti.hardware.radio.ims@1.1.so|2eb69c452f90615474161ce0823b3a3d2f4ea605
 product/lib64/vendor.qti.hardware.radio.ims@1.2.so:system_ext/lib64/vendor.qti.hardware.radio.ims@1.2.so|77b8044218ebf40c6a8a90f0d9af865fe0e50ff3
@@ -570,12 +512,12 @@ vendor/etc/init/ims_rtp_daemon.rc|b3c3a380204d7b1b3a58937db8c8e76c00ac8825
 vendor/etc/init/imsdatadaemon.rc|29face37c174aebcd1358f7d7ad0bd4baf83063b
 vendor/etc/init/imsqmidaemon.rc|dda16d842b7c65296e97bc9921b723a43b152ba3
 vendor/etc/init/imsrcsd.rc|2dc42ff6e4b6dd389bd3bc9a7af30dec2f1a45df
-vendor/lib64/com.qualcomm.qti.imscmservice@1.0.so|1e5cc24f90a90a46393c5d245284099795549920
-vendor/lib64/com.qualcomm.qti.imscmservice@2.0.so|44870915d63a6a8e5948e206f50e914cd1d77b02
-vendor/lib64/com.qualcomm.qti.imscmservice@2.1.so|0748c2b0a7c8e37158f3a043718f5ab7d9d8c707
-vendor/lib64/com.qualcomm.qti.imscmservice@2.2.so|af0ec8483bd1000ac08d24a8bd7b5cf410ce0616
-vendor/lib64/com.qualcomm.qti.uceservice@2.0.so|ba3c70291c23e73fe4e1ab79e40fe5156c7ddc8c
-vendor/lib64/com.qualcomm.qti.uceservice@2.1.so|e0632421031fc6cdef44369133d0485f74265feb
+vendor/lib64/com.qualcomm.qti.imscmservice@1.0.so;MODULE_SUFFIX=_vendor|1e5cc24f90a90a46393c5d245284099795549920
+vendor/lib64/com.qualcomm.qti.imscmservice@2.0.so;MODULE_SUFFIX=_vendor|44870915d63a6a8e5948e206f50e914cd1d77b02
+vendor/lib64/com.qualcomm.qti.imscmservice@2.1.so;MODULE_SUFFIX=_vendor|0748c2b0a7c8e37158f3a043718f5ab7d9d8c707
+vendor/lib64/com.qualcomm.qti.imscmservice@2.2.so;MODULE_SUFFIX=_vendor|af0ec8483bd1000ac08d24a8bd7b5cf410ce0616
+vendor/lib64/com.qualcomm.qti.uceservice@2.0.so;MODULE_SUFFIX=_vendor|ba3c70291c23e73fe4e1ab79e40fe5156c7ddc8c
+vendor/lib64/com.qualcomm.qti.uceservice@2.1.so;MODULE_SUFFIX=_vendor|e0632421031fc6cdef44369133d0485f74265feb
 vendor/lib64/lib-imscmservice.so|41921b59ccaae157a59f61208a1f06a58988f5a1
 vendor/lib64/lib-imsdpl.so|78aad8f4ac88deee0b80afb466ba8907e2c2d71d
 vendor/lib64/lib-imsqimf.so|8beb6fdb8efeefb450b31b04e4bdf8e6ac62c072
@@ -589,18 +531,18 @@ vendor/lib64/lib-rtpsl.so|17ffa60c6e93139604f2ea0b1119dbf573eb7aea
 vendor/lib64/lib-siputility.so|6e3e9a273210b8119106de4cc28d853fe5fd8f12
 vendor/lib64/lib-uceservice.so|fd82bf61ba6bc8d5f6e695b7568dbe6f2cb8f848
 vendor/lib64/librcc.so|efd94b9b5e6e4766c5813d0e9a63960a70a44bd0
-vendor/lib64/vendor.qti.hardware.radio.ims@1.0.so|9e96636a8561cda1040e3ac38fc059999f989bfa
-vendor/lib64/vendor.qti.hardware.radio.ims@1.1.so|bd92484fdb962d9d85ff731beff11a1506de4849
-vendor/lib64/vendor.qti.hardware.radio.ims@1.2.so|3823e3f668753621d8b63fc8e6d19f36ce2b0346
-vendor/lib64/vendor.qti.hardware.radio.ims@1.3.so|5f02948bdd75fd2aef0a16fac8759c34b291a64e
-vendor/lib64/vendor.qti.hardware.radio.ims@1.4.so|069c4b5d298e65aedfc7d0362c8e9ceabc7f9afd
+vendor/lib64/vendor.qti.hardware.radio.ims@1.0.so;MODULE_SUFFIX=_vendor|9e96636a8561cda1040e3ac38fc059999f989bfa
+vendor/lib64/vendor.qti.hardware.radio.ims@1.1.so;MODULE_SUFFIX=_vendor|bd92484fdb962d9d85ff731beff11a1506de4849
+vendor/lib64/vendor.qti.hardware.radio.ims@1.2.so;MODULE_SUFFIX=_vendor|3823e3f668753621d8b63fc8e6d19f36ce2b0346
+vendor/lib64/vendor.qti.hardware.radio.ims@1.3.so;MODULE_SUFFIX=_vendor|5f02948bdd75fd2aef0a16fac8759c34b291a64e
+vendor/lib64/vendor.qti.hardware.radio.ims@1.4.so;MODULE_SUFFIX=_vendor|069c4b5d298e65aedfc7d0362c8e9ceabc7f9afd
 vendor/lib64/vendor.qti.hardware.radio.ims@1.5.so|dee9b9e4bf6699a430d22de79e0c29f08bac5336
 vendor/lib64/vendor.qti.hardware.radio.ims@1.6.so|6a93ecffb64d014e675a0e57772f1bb66c22db2c
-vendor/lib64/vendor.qti.ims.callinfo@1.0.so|75f3b86bcfbb976c2887d983d4c226e9445fa91f
-vendor/lib64/vendor.qti.ims.rcsconfig@1.0.so|7fa18794f234accb354e0e2976b8bec7c9095cb9
-vendor/lib64/vendor.qti.imsrtpservice@2.0.so|99c2ea6fa6e08e9a1232a8f6b7dca17013adadf9
+vendor/lib64/vendor.qti.ims.callinfo@1.0.so;MODULE_SUFFIX=_vendor|75f3b86bcfbb976c2887d983d4c226e9445fa91f
+vendor/lib64/vendor.qti.ims.rcsconfig@1.0.so;MODULE_SUFFIX=_vendor|7fa18794f234accb354e0e2976b8bec7c9095cb9
+vendor/lib64/vendor.qti.imsrtpservice@2.0.so;MODULE_SUFFIX=_vendor|99c2ea6fa6e08e9a1232a8f6b7dca17013adadf9
 vendor/lib64/vendor.qti.imsrtpservice@2.1-service-Impl.so|967cfc852cda50416f4fc348283adb56665ff4e8
-vendor/lib64/vendor.qti.imsrtpservice@2.1.so|6387c3d892261078908107f83706409074ca6acb
+vendor/lib64/vendor.qti.imsrtpservice@2.1.so;MODULE_SUFFIX=_vendor|6387c3d892261078908107f83706409074ca6acb
 
 # IPA firmware
 vendor/firmware/ipa_fws.b00
@@ -619,32 +561,16 @@ vendor/bin/msm_irqbalance
 vendor/etc/msm_irqbalance.conf
 
 # Keymaster
-#lib64/libkeymaster_messages.so:vendor/lib64/libkeymaster_messages.so
-#lib64/libkeymaster_portable.so:vendor/lib64/libkeymaster_portable.so
-#lib64/libsoftkeymasterdevice.so:vendor/lib64/libsoftkeymasterdevice.so
 vendor/bin/hw/android.hardware.keymaster@3.0-service-qti
 vendor/etc/init/android.hardware.keymaster@3.0-service-qti.rc
-vendor/lib/hw/android.hardware.keymaster@3.0-impl-qti.so
-vendor/lib/libkeymasterdeviceutils.so
-vendor/lib/libkeymasterprovision.so
-vendor/lib/libkeymasterutils.so
 vendor/lib64/hw/android.hardware.keymaster@3.0-impl-qti.so
 vendor/lib64/libkeymasterdeviceutils.so
 vendor/lib64/libkeymasterprovision.so
 vendor/lib64/libkeymasterutils.so
 
 # Listen
-system/lib/liblistenjni.so:vendor/lib64/liblistenjni.so
 system/lib64/liblistenjni.so:vendor/lib64/liblistenjni.so
-sysyem/lib/liblistensoundmodel2.so:vendor/lib64/liblistensoundmodel2.so
-sysyem/lib64/liblistensoundmodel2.so:vendor/lib64/liblistensoundmodel2.so
-vendor/lib/libadpcmdec.so
-vendor/lib/libgcs-calwrapper.so
-vendor/lib/libgcs-ipc.so
-vendor/lib/libgcs-osal.so
-vendor/lib/libgcs.so
-vendor/lib/libmulawdec.so
-vendor/lib/libsmwrapper.so
+system/lib64/liblistensoundmodel2.so:vendor/lib64/liblistensoundmodel2.so
 vendor/lib64/libgcs-calwrapper.so
 vendor/lib64/libgcs-ipc.so
 vendor/lib64/libgcs-osal.so
@@ -655,34 +581,12 @@ vendor/lib64/libmulawdec.so
 vendor/bin/hw/android.hardware.neuralnetworks@1.2-service-qti|6d9e9de8a13f10b1b0f51080a86984704a7df8a2
 vendor/etc/init/android.hardware.neuralnetworks@1.2-service-qti.rc|db9900f3a9d88f2f207c1a86ec6184f32551ab39
 vendor/lib/rfsa/adsp/libhexagon_nn_skel.so|0cdf66b27b4bd8b2f6c0cc07a8514407f6e81766
-vendor/lib64/libhexagon_nn_stub.so|2d6e67292cf0440c1eef4d8de74d661ee58fb336
+vendor/lib64/libhexagon_nn_stub.so;DISABLE_CHECKELF|2d6e67292cf0440c1eef4d8de74d661ee58fb336
 vendor/lib64/unnhal-acc-adreno.so|6732f9f1d1cf08700d70245080475d25d12efc9c
 vendor/lib64/unnhal-acc-common.so|8a4480e55306c620fe9c77dc383cbe00f2b6a901
 vendor/lib64/unnhal-acc-hvx.so|dacf445adc87646738b5c65626c56a49bbf5082d
 
 ## OMX - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
-vendor/lib/libAlacSwDec.so|e49062c9fd9377e8264bf8f7901394653b9f02dc
-vendor/lib/libApeSwDec.so|f14f08a55b32cc252417e3970b1d2cb296d48fa0
-vendor/lib/libFlacSwDec.so|bba6d4155029b2fd1a3d2dfe9f75f422f0d8a35e
-vendor/lib/libMpeg4SwEncoder.so|631e5c91aa89a1f0d60755f3dcea7d74e57af262
-vendor/lib/libOmxAacDec.so|3d90cded7de2423503025d115e2788e0eff7390f
-vendor/lib/libOmxAlacDec.so|0f0e8be4b1558fb7ab87c3b8dfa7f7a2cf33fe75
-vendor/lib/libOmxAlacDecSw.so|a8491930e40b32ae4f2f195b93847ad20e5a6275
-vendor/lib/libOmxAmrDec.so|942bb36c76ff125849b947acd1dbb8edcfee8b16
-vendor/lib/libOmxAmrwbplusDec.so|6869d09e4499824a476d3b036e025b5d70a83c70
-vendor/lib/libOmxApeDec.so|8de514dddfbd5a09f740cecbaf73bfb8c290ca9a
-vendor/lib/libOmxApeDecSw.so|cc1bec67919a9bfe899dd5c2b52f8a3ca6186262
-vendor/lib/libOmxDsdDec.so|5a58c8b54578c6c7520666df4040a422fea67df9
-vendor/lib/libOmxEvrcDec.so|58d55a09798ae13c90829c7ced2e7fee1c61d8b1
-vendor/lib/libOmxG711Dec.so|254245293c12e4d32217b0704bff5f676f4bb5de
-vendor/lib/libOmxQcelp13Dec.so|6c55114663ba69f2c2a7e6c69989fc79d67977b3
-vendor/lib/libOmxSwVdec.so|326fcf4174103efbd926fb046d12ba7d9121a312
-vendor/lib/libOmxSwVencMpeg4.so|cc082e75a01390e392e962a87b4a0dccf228585a
-vendor/lib/libOmxVideoDSMode.so|5862b9d707ca00cd87b70a7f581df49fa3304d2c
-vendor/lib/libOmxVpp.so|7a9a96445b55f28013ea8f4ed767c7e245420c4f
-vendor/lib/libOmxWmaDec.so|eab25fd58910bbeb57812c75fd3c5511c60fa592
-vendor/lib/libdsd2pcm.so|427be2997fcd72e94c33d08b2cf1fde5bf969fd4
-vendor/lib/libswvdec.so|0ebbd44d40c83333e99e47d64509a970a4052859
 vendor/lib64/libAlacSwDec.so|bfd2eb75d733c99d7c0b46f3016834f6f3ebcbdc
 vendor/lib64/libApeSwDec.so|96b957bd6d993737483d9d8705229b406d616ec7
 vendor/lib64/libFlacSwDec.so|720f8497fcbc3d98aa8ff333ed55ca575eb08815
@@ -706,8 +610,6 @@ vendor/lib64/libswvdec.so|ae1f55c7094e2a006e28dcfb0f2b9c32634fb849
 ## Peripheral manager - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/pm-proxy|ee93ea32e23879e1bf213fb62253738d7559bb97
 vendor/bin/pm-service|5ce89fb681068616d4c797a25736706971ce4e59|c96a4bc7bb6e56a08ea84d99b790bbd5ee8c47dc
-vendor/lib/libperipheral_client.so
-vendor/lib/libspcom.so
 vendor/lib64/libperipheral_client.so|9475db86b218e2fd3b788993ff42cb79b7197c21
 vendor/lib64/libspcom.so|d4d8259cf0fb911203884b047e56313de231af6a
 
@@ -728,13 +630,9 @@ system/etc/permissions/qti_permissions.xml:system_ext/etc/permissions/qti_permis
 vendor/bin/irsc_util|eb378f26de9c045a3ee9e8dbc5d2886b3c4ffe05
 vendor/etc/sec_config|d273328b107eef40660795768bf148f4c3999d17
 vendor/lib/libdiag.so|eefa83f813958b76cfe83030a100af61b82d9b1f
-vendor/lib/libdsi_netctrl.so
 vendor/lib/libdsutils.so|ac96022d40ad2052c69499e1d03dbc6daf24b85a
 vendor/lib/libidl.so|bfaa1ca9ea8b3a3f6936bb889789e090c5877011
-vendor/lib/libqcci_legacy.so
 vendor/lib/libqcmaputils.so|20e64e50f67bb71ef7879e0adf7d60ee9275484c
-vendor/lib/libqdi.so
-vendor/lib/libqdp.so
 vendor/lib/libqmi.so|318580d60483e84d56c822a88b4cdf9b0bfa0e86
 vendor/lib/libqmi_cci.so|a06c48ad81875670eaa982d58704cb005c937621
 vendor/lib/libqmi_client_helper.so|df5fd480719e9843c6b8b49e162c30be1789a399
@@ -781,34 +679,15 @@ vendor/bin/qrtr-ns|775f2e73da79a49ea3274b995782894e821dd8bf
 vendor/bin/qti|139a8c97d5e995f99fee17fe8905bdec27154a98
 vendor/bin/rmt_storage|0a21a922a00a1963a1dfe38b53152862c0501cda
 vendor/bin/tftp_server|2b7c49bc369cb2770fea41dfadf7e27781e1fde6
-vendor/etc/data/dsi_config.xml|5caf86ed7e28403955f7d9e076f459b8be2df81c
-vendor/etc/data/netmgr_config.xml|06e05392d8b082a2159da89e4470817193fb5447
+vendor/etc/data/dsi_config.xml;FIX_XML|5caf86ed7e28403955f7d9e076f459b8be2df81c
+vendor/etc/data/netmgr_config.xml;FIX_XML|06e05392d8b082a2159da89e4470817193fb5447
 vendor/etc/init/dataadpl.rc|cd4907d9bfd438fe5f5c86f5d6cec590ac0bac2a
 vendor/etc/init/dataqti.rc|6abfd1a850d782adbbb6f42c9d8ca870036b2ad1
 vendor/etc/init/init-qcril-data.rc|890ac72fa49d0e52a263175a7b5b550539287800
 vendor/etc/init/netmgrd.rc|fd3457c69a9fab11b87d0d1b494188fe089684cd
 vendor/etc/init/port-bridge.rc|e52d61a0de5e8a3b21bfbfca929e862422645377
 vendor/etc/init/qcrild.rc|63f82cc56f184e598643ce827fdcc1b09773858c
-vendor/lib/libconfigdb.so
-vendor/lib/liblqe.so
 vendor/lib/libmdmdetect.so|d808ee3f689d54c7c4f1593172dfd4c73abf1d62
-vendor/lib/libnetmgr.so
-vendor/lib/libnetmgr_common.so
-vendor/lib/libnetmgr_nr_fusion.so
-vendor/lib/libnetmgr_rmnet_ext.so
-vendor/lib/libpdmapper.so
-vendor/lib/libpdnotifier.so
-vendor/lib/libqcrilFramework.so
-vendor/lib/libqrtr.so
-vendor/lib/libqsocket.so
-vendor/lib/libril-qc-ltedirectdisc.so
-vendor/lib/libril-qc-radioconfig.so
-vendor/lib/libril-qcril-hook-oem.so
-vendor/lib/librilqmiservices.so
-vendor/lib/libsettings.so
-vendor/lib/libsystem_health_mon.so
-vendor/lib/qcrild_librilutils.so
-vendor/lib/qtimutex.so
 vendor/lib64/libconfigdb.so|5d4c6b64b8399f87baa180374ccda1ff1286bad6
 vendor/lib64/liblqe.so|5439707d503f72439ea742c6f2b5eaed95ca1e5c
 vendor/lib64/libmdmdetect.so|1eebdfb31abfebcaf0f0d9f35c8ad893a09e4138
@@ -855,51 +734,26 @@ vendor/radio/qcril_database/upgrade/3_version_update_wps_config.sql|0571aacaf9fc
 vendor/radio/qcril_database/upgrade/4_version_update_ecc_table.sql|0734c6a2863edadc7a8422b8310d267c594d11a0
 vendor/radio/qcril_database/upgrade/5_version_update_ecc_table.sql|fcb2cba3bfd718ecdc8d3cfac3a0b2b2c7e8c506
 
-## Sensors - from polaris V12.0.3.0.QDGMIXM
-vendor/lib/sensors.ssc.so
-vendor/lib64/sensors.ssc.so|b7390c84bdebe7acf7c3022214f0e42a5f5ad74d
-
-## Sensors - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
-vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service
-vendor/bin/sensors.qti|fbd4d851cac6e0fe8435876d1691b6e625ae0b84
-vendor/etc/init/vendor.qti.hardware.sensorscalibrate@1.0-service.rc
-vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml
-vendor/lib/hw/vendor.qti.hardware.sensorscalibrate@1.0-impl.so
-vendor/lib/libsensorcal.so
-vendor/lib/libsensorslog.so|1a536e535de0f1af12e4dfffa8405b2d172fb705
-vendor/lib/libsns_device_mode_stub.so
-vendor/lib/libsns_fastRPC_util.so
-vendor/lib/libsns_low_lat_stream_stub.so
-vendor/lib/libsnsdiaglog.so
-vendor/lib/libssc.so|4b89a0574ebd92c8b92752a17ca98ab4353d720a
-vendor/lib/libssc_default_listener.so
-vendor/lib/libssccalapi.so
-vendor/lib/vendor.qti.hardware.sensorscalibrate@1.0.so
-vendor/lib64/hw/vendor.qti.hardware.sensorscalibrate@1.0-impl.so
-vendor/lib64/libsensorcal.so
-vendor/lib64/libsensorslog.so|23ae2dd2f4ac532b9e1b01ad65e4c825e3cb4ffe
-vendor/lib64/libsns_device_mode_stub.so
-vendor/lib64/libsns_fastRPC_util.so
-vendor/lib64/libsns_low_lat_stream_stub.so|8b71f83f8f88c0b099c9e422e6f4a1453b9277fc
-vendor/lib64/libsnsdiaglog.so|2bb2d397573461cafeac1184a643e5d8ce13844c
-vendor/lib64/libssc.so|bdd9f3c13ce1ca4639347a798cc4b7a99856c450
-vendor/lib64/libssc_default_listener.so|ec883e53a018892d2ec654846d0e9f32b6d5a7ef
-vendor/lib64/libssccalapi.so
-vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so
+# Sensors
+vendor/bin/sensors.qcom:vendor/bin/sensors.qti
+vendor/lib/libsensorslog.so
+vendor/lib/libssc.so
+vendor/lib64/libsensorslog.so
+vendor/lib64/libsns_low_lat_stream_stub.so|c1b484d60313b0575acdd6aaeb42a1b0ed672c29|8b71f83f8f88c0b099c9e422e6f4a1453b9277fc
+vendor/lib64/libsnsdiaglog.so
+vendor/lib64/libssc.so
+vendor/lib64/libssc_default_listener.so|69d28981c8b42f487a61c0d44b190b6d60e84adc|ec883e53a018892d2ec654846d0e9f32b6d5a7ef
+vendor/lib64/sensors.ssc.so
 
 # Sensors configs
 vendor/etc/sensors/config/ak991x_dri_0.json
-vendor/etc/sensors/config/bh1726_0.json
 vendor/etc/sensors/config/bh1745_0.json
-vendor/etc/sensors/config/config_list.txt
 vendor/etc/sensors/config/icm206xx_0.json
 vendor/etc/sensors/config/mmc3530kj_0.json
 vendor/etc/sensors/config/sdm845_2p5K_tmx4903.json
 vendor/etc/sensors/config/sdm845_4K_tmx4903.json
 vendor/etc/sensors/config/sdm845_ak991x_0.json
-vendor/etc/sensors/config/sdm845_bh1726_0.json
 vendor/etc/sensors/config/sdm845_bh1745_0.json
-vendor/etc/sensors/config/sdm845_icm206xx_0.json
 vendor/etc/sensors/config/sdm845_mmc3530kj_0.json
 vendor/etc/sensors/config/sdm845_power_0.json
 vendor/etc/sensors/config/sdm845_stk3x2x_0.json
@@ -928,35 +782,19 @@ vendor/etc/sensors/hals.conf
 
 # Snapdragon Computer Vision Engine
 vendor/etc/scve/facereco/gModel.dat
-vendor/lib/libfastcvdsp_stub.so
-vendor/lib/libfastcvopt.so
-vendor/lib/libscveBlobDescriptor.so
-vendor/lib/libscveBlobDescriptor_stub.so
-vendor/lib/libscveCommon.so
-vendor/lib/libscveCommon_stub.so
-vendor/lib/libscveFaceLandmarks.so
-vendor/lib/libscveFaceRecognition.so
-vendor/lib/libscveObjectSegmentation.so
-vendor/lib/libscveObjectTracker.so
-vendor/lib/libscveObjectTracker_stub.so
-vendor/lib/libscvePanorama.so
-vendor/lib/libscvePanorama_lite.so
-vendor/lib/libscveScan3D.so
 vendor/lib/rfsa/adsp/libfastcvadsp.so
 vendor/lib/rfsa/adsp/libfastcvdsp_skel.so
 vendor/lib/rfsa/adsp/libscveBlobDescriptor_skel.so
 vendor/lib/rfsa/adsp/libscveT2T_skel.so
-vendor/lib64/libfastcvdsp_stub.so
+vendor/lib64/libfastcvdsp_stub.so|37ebba29f963c123b1165b54612a1d5753e08a5a|11584dc01dec4f624bd070c52d6a8a8c9d3403d6
 vendor/lib64/libfastcvopt.so
 vendor/lib64/libscveBlobDescriptor.so
-vendor/lib64/libscveBlobDescriptor_stub.so
-vendor/lib64/libscveCommon.so
-vendor/lib64/libscveCommon_stub.so
-vendor/lib64/libscveFaceLandmarks.so
-vendor/lib64/libscveFaceRecognition.so
+vendor/lib64/libscveBlobDescriptor_stub.so|06e9072291ab2af487caa8e96663d68c78517470|525b2dc3511b48656134e0efab2708d4ca72b8a3
+vendor/lib64/libscveCommon.so|09adc97cd723c9352a75dce423c055946b22ad1f|4f00e5fdf241e70ff5b293e88b67636e8979348e
+vendor/lib64/libscveCommon_stub.so|7fc6400f34b546a29ac469d9ab39cdd8e1a28c09|5a6cf2ea4a26a269c019657e8b1f6fb20da52191
 vendor/lib64/libscveObjectSegmentation.so
 vendor/lib64/libscveObjectTracker.so
-vendor/lib64/libscveObjectTracker_stub.so
+vendor/lib64/libscveObjectTracker_stub.so|f3c97e21576d338f0067f271b84d27fd96c1fc0b|522afd93a6f4bd23d05acb45f15bf42347f81eca
 vendor/lib64/libscvePanorama.so
 vendor/lib64/libscvePanorama_lite.so
 vendor/lib64/libscveScan3D.so
@@ -971,9 +809,6 @@ vendor/etc/thermal.mid.conf
 vendor/lib/libthermalclient.so
 vendor/lib64/libthermalclient.so
 
-# Time services
-vendor/lib/libtime_genoff.so
-
 ## Time services - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/app/TimeService/TimeService.apk|6e65b04f559b6e5c392b9cd533ba437167db9036
 vendor/bin/time_daemon|c0499160fbedba8fcaaa2c9e7c84147512c28ac0
@@ -987,11 +822,6 @@ vendor/firmware/stm_fts_production_limits.csv
 ## Trusted Execution Environment connector - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service|7901f116bf84adef6e848e602124917254aa382c
 vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc|c966350ee67d3a7c73ca7184e3725264025d16f5
-vendor/lib/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so
-vendor/lib/libGPQTEEC_vendor.so
-vendor/lib/libGPTEE_vendor.so
-vendor/lib/libQTEEConnector_vendor.so
-vendor/lib/vendor.qti.hardware.qteeconnector@1.0.so
 vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so|5d6532a83e9869e98e36e1931329bc59e09d2fe6
 vendor/lib64/libGPQTEEC_vendor.so|8d001dd0e22276ff877117d51dcb3386f67a228f
 vendor/lib64/libGPTEE_vendor.so|3dc7837571204f609bc93e4ca2d1b827ab11334d
@@ -1001,18 +831,12 @@ vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so|deb4c2efaa06b4af49023896c5
 ## Trusted User Interface - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti|9f5434d184f868c576ac86e950a305d6b4924430
 vendor/etc/init/vendor.qti.hardware.tui_comm@1.0-service-qti.rc|2cfc563d7e1579374f001c94588fae7835a12ffc
-vendor/lib/vendor.qti.hardware.tui_comm@1.0.so
 vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so|53203fc5b6aa073e6396180b49d11ec4a5a8f208
 
 ## VPP - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
 vendor/bin/vppservice|555301b19a86374900159423c88efd7bd9cea2f9
 vendor/etc/configstore/vpp.configstore.xml|d5095f33c326017a21fff186d19a2ce146b85d94
 vendor/etc/init/vppservice.rc|9daea1a00124d65ecb6978936785273edb74a8ed
-vendor/lib/libvppclient.so|3ec875c9813494878d3bbea32d65070fa68af0f1
-vendor/lib/libvpphvx.so|a3869a611414316250b71be42b69638c31e9a8f9
-vendor/lib/libvpplibrary.so|c7c2e2a64ef4a1d4d4103130835da94f58eb2f4b
-vendor/lib/vendor.qti.hardware.vpp@1.1.so|8df356bc93951b2072590ff17c5d7af08b4e8299
-vendor/lib/vendor.qti.hardware.vpp@1.2.so|edd5e3b33c51c31c8e9e54912269e893c4e3c730
 vendor/lib64/libvppclient.so|3cf0dc7ce3fa3adf9d05e674e3359fadd02a730c
 vendor/lib64/libvpphvx.so|e1cfc643118f32a73d45c78929edc9815705229d
 vendor/lib64/libvpplibrary.so|3cdb980f51d0c0eecdb878eb869102c038b2f803
@@ -1022,7 +846,6 @@ vendor/lib64/vendor.qti.hardware.vpp@1.2.so|ca1906012d0ab6dc9048aa49703833512308
 ## Widevine DRM - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/hw/android.hardware.drm@1.2-service.widevine|c184748f97145fb7b136423eccf47d9713f86e93
 vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc|dee5b7838ac561a2292e89fc0c4ccd1932224215
-vendor/lib/mediadrm/libwvdrmengine.so
 vendor/lib64/libwvhidl.so|d75b7bc18f690827f94aaa8ee9c6e9a519cb5bc7|dc91b2f715acdaeae33f5487208c8824f95ef5f7
 vendor/lib64/mediadrm/libwvdrmengine.so|78115cd8fed3fdc0d2681df3c28cb1970de9a3c1|a9f0c0cab85170833e812ca24a9803b76058c485
 
@@ -1030,26 +853,26 @@ vendor/lib64/mediadrm/libwvdrmengine.so|78115cd8fed3fdc0d2681df3c28cb1970de9a3c1
 vendor/bin/cnss-daemon
 
 ## WiFi Display (system) - from OnePlus/OnePlus9Pro_EEA/OnePlus9Pro:14/UKQ1.230924.001/R.1b54031-8e6e-42a35:user/release-keys
-system/framework/WfdCommon.jar|a661c494d064b79a3f71579592411fada1ea232f
-system_ext/bin/wfdservice|400d123df78c1ed2e9643ff3ddf5ee5748f954fe
+system/framework/WfdCommon.jar;BOOT_JAR|a661c494d064b79a3f71579592411fada1ea232f
+system_ext/bin/wfdservice|400d123df78c1ed2e9643ff3ddf5ee5748f954fe|8a0be1b9478adf4b44a1ba34f045b1871f64ac5c
 system_ext/etc/init/wfdservice.rc|907def8565d8f91f531ca7dfad880af05d540b0c
 system_ext/etc/seccomp_policy/wfdservice.policy|5b3592c965f16b2d55ac89d56d8d3c49a6b5800b
 system_ext/etc/wfdconfigsink.xml|cb78df66948314a75080a4161321fb3111a0785a
 system_ext/lib/com.qualcomm.qti.wifidisplayhal@1.0.so|cb88bc73bf9f44d7da000a41d38b309ffdf71370
 system_ext/lib/libmmosal.so|e806f8040b4e59c6e08e437734a2176090a94ae3
-system_ext/lib/libmmparser_lite.so|873d818fbfa0ce01a1f9cd951c1fba32d4159735
+system_ext/lib/libmmparser_lite.so|61bbc90e3a26a64007eb9b0871b43cce72ee6b7e
 system_ext/lib/libmmrtpdecoder.so|4fc76315f11ff5fe416f36b66c9422ef05eae182
 system_ext/lib/libmmrtpencoder.so|0fa2096eec29eec395f6bd88d7d1049a127e090c
 system_ext/lib/libwfdavenhancements.so|581db496334d2adb76e6c6af67620f49ca24eabd
 system_ext/lib/libwfdclient.so|a9639d9f269880700bac6fc06e8302702fb0ab32
 system_ext/lib/libwfdcommonutils.so|b738182e77f3e7faf72460f09ebdfca7de5e0c23
-system_ext/lib/libwfdconfigutils.so|df70b2da2b8aff916a1c2f6e7365d87cf1c4ffdf
+system_ext/lib/libwfdconfigutils.so|a52a96e2699f3a5ad79838e356cd90838e26218b
 system_ext/lib/libwfddisplayconfig.so|f46fe63fb3d58c143dc92741a962167af3d8b928
 system_ext/lib/libwfdmminterface.so|5844114d7cc823090a70fe4f44cbda0ddf585ebd
 system_ext/lib/libwfdmmsink.so|23fb5c836fc06865b229c30b46998e41c0624dac
-system_ext/lib/libwfdmmsrc_system.so|0adfc69a5560158f3a6803ba720acc795d6d05dc
+system_ext/lib/libwfdmmsrc_system.so|0adfc69a5560158f3a6803ba720acc795d6d05dc|f4395e4a22bed41fdbe86c988caba7d46cf0c8bf
 system_ext/lib/libwfdrtsp.so|afd69963c2bd59bdb3ff23e01710c61ed90c5d87
-system_ext/lib/libwfdservice.so|07e6d0e00393a8c068f75b46531d2e75fdaebde2
+system_ext/lib/libwfdservice.so|07e6d0e00393a8c068f75b46531d2e75fdaebde2|679e2cb2b25374a57dfd860286da96abeee04f36
 system_ext/lib/libwfdsinksm.so|875171cc6ae534dd941eec1c87b78d5961e19c06
 system_ext/lib/libwfduibcinterface.so|e90fa4920b010bd6ef2bd78c2d2644cbd0fcbffa
 system_ext/lib/libwfduibcsink.so|91af548471c395a958e6155dd9be19cccbe482d3
@@ -1058,16 +881,16 @@ system_ext/lib/libwfduibcsrc.so|a0b1c73015c449468db0d2776fdfcc56dfeee53b
 system_ext/lib/libwfduibcsrcinterface.so|2e24ec6a075407664488b4214eef35cb2ca845f4
 system_ext/lib/vendor.qti.hardware.wifidisplaysession@1.0.so|45a0a8cd9f1aa5cbe69b113192d42bc42e32e9c3
 system_ext/lib64/libmmosal.so|8488b27e6a9cda05c68181e8bf20afa7ba345222
-system_ext/lib64/libmmparser_lite.so|afd7b441e1bce732c14f5f8f49821d43bb2ee791
+system_ext/lib64/libmmparser_lite.so|59d550a52773722f1fe515bd5fba86918cf6f54e
 system_ext/lib64/libmmrtpdecoder.so|0da526d51135ea58236ab6bcc2d1b7484931df24
 system_ext/lib64/libmmrtpencoder.so|fafe00d1ed3d691c6d2c2d963144218764cad5ae
 system_ext/lib64/libwfdclient.so|0070b1e88cee6ebaf17dcb02c2706232cc087071
 system_ext/lib64/libwfdcommonutils.so|14b3bd86703f2aca0abb1232d2304e626c1af644
-system_ext/lib64/libwfdconfigutils.so|3b2d91fe7efefd81a0b5cdff59b9918c063fa7a9
+system_ext/lib64/libwfdconfigutils.so|6f1a3a862ddde4245ea58ad310101df620d3a00b
 system_ext/lib64/libwfddisplayconfig.so|5fd7bf7abaedfe890442f88183c49755b25c39aa
 system_ext/lib64/libwfdmminterface.so|3f16acefbe87741a5841c1c70cf74ff917299c4c
 system_ext/lib64/libwfdmmsink.so|8150b750357b606475521b491f78d566673f9888
-system_ext/lib64/libwfdnative.so|6d6dad5e631bc4d63463f608c47f3f9e5493944f
+system_ext/lib64/libwfdnative.so;SYMLINK=system_ext/priv-app/WfdService/lib/arm64/libwfdnative.so|92ec61d464c07d9e9020cf413489cdc01fb19abc|3112f3492eb52db39ca1d091d9d25f64d625e670
 system_ext/lib64/libwfdrtsp.so|8181e44d7c1f722218fabd8fe3bf788454a3f586
 system_ext/lib64/libwfdsinksm.so|c4d68ecbe0accd24296c18444e5a82b6a24be8d8
 system_ext/lib64/libwfduibcinterface.so|dca32fe063bdba7ce3b131b16cf112b793ae03ad
@@ -1089,7 +912,7 @@ vendor/etc/seccomp_policy/wfdhdcphalservice.policy|a489ab323be4be2df3de9f84a6b5e
 vendor/etc/seccomp_policy/wfdvndservice.policy|b46f0c22a1f9b65c6750205e161c0a3f84ac716b
 vendor/etc/seccomp_policy/wifidisplayhalservice.policy|f113f27e0e301a18baf0ade08c23071a27c7dc52
 vendor/lib/libFileMux_proprietary.so|e59edd4604a7c73147118161cab5b7ac6bb16c82
-vendor/lib/libmmosal.so|57185feced72009af2df1b09117702c9fae7182b
+vendor/lib/libmmosal.so;MODULE_SUFFIX=_vendor|57185feced72009af2df1b09117702c9fae7182b
 vendor/lib/libmmrtpdecoder_proprietary.so|9232f505ea8f0c1e9f81a049c583fba32a450d73
 vendor/lib/libmmrtpencoder_proprietary.so|d8386b78c976d94867455c67dd10d63e8a343363
 vendor/lib/libwfdcodecv4l2_proprietary.so|70a2900804160bc53bb19c11e81278ffde0c5fee
@@ -1112,6 +935,5 @@ vendor/lib/libwfduibcsinkinterface_proprietary.so|64b802f12ffb30418a072d0ebf3c26
 vendor/lib/libwfduibcsrc_proprietary.so|b78df6ab7acb850f2adb875ccecb1a3c3539f4d2
 vendor/lib/libwfduibcsrcinterface_proprietary.so|91837ba6b6692e1d553ece3aa4469dd64f164a04
 vendor/lib/libwfdutils_proprietary.so|cae4c266704da4ce15b59c13f57ccf8f1391b699
-vendor/lib/vendor.qti.hardware.wifidisplaysession@1.0.so|fdba1b3c11ace4b0415be4e5944cdb288cd35f58
+vendor/lib/vendor.qti.hardware.wifidisplaysession@1.0.so;MODULE_SUFFIX=_vendor|fdba1b3c11ace4b0415be4e5944cdb288cd35f58
 vendor/lib/vendor.qti.hardware.wifidisplaysessionl@1.0-halimpl.so|044c6cfd4bc603e4aa372ab1a3d287a8d8e5fc48
-vendor/lib64/libwfdhdcpcp.so|ba43f54ee4e34562b31c9595d2ad0639033e8fdc
