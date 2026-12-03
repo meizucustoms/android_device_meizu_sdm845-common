@@ -1790,11 +1790,11 @@ void audio_extn_usb_set_reconfig(bool is_required)
 
 //START: SPEAKER_PROTECTION ==========================================================
 #ifdef __LP64__
-#define SPKR_PROT_LIB_PATH         "/vendor/lib64/libspkrprot.so"
-#define CIRRUS_SPKR_PROT_LIB_PATH  "/vendor/lib64/libcirrusspkrprot.so"
+#define SPKR_PROT_LIB_PATH         "/vendor/lib64/libspkrprot_meizu.so"
+#define CIRRUS_SPKR_PROT_LIB_PATH  "/vendor/lib64/libcirrusspkrprot_meizu.so"
 #else
-#define SPKR_PROT_LIB_PATH         "/vendor/lib/libspkrprot.so"
-#define CIRRUS_SPKR_PROT_LIB_PATH  "/vendor/lib/libcirrusspkrprot.so"
+#define SPKR_PROT_LIB_PATH         "/vendor/lib/libspkrprot_meizu.so"
+#define CIRRUS_SPKR_PROT_LIB_PATH  "/vendor/lib/libcirrusspkrprot_meizu.so"
 #endif
 
 static void *spkr_prot_lib_handle = NULL;
@@ -2542,9 +2542,9 @@ void audio_extn_dsm_feedback_enable(struct audio_device *adev, snd_device_t snd_
 
 //START: SND_MONITOR_FEATURE ================================================================
 #ifdef __LP64__
-#define SND_MONITOR_PATH  "/vendor/lib64/libsndmonitor.so"
+#define SND_MONITOR_PATH  "/vendor/lib64/libsndmonitor_meizu.so"
 #else
-#define SND_MONITOR_PATH  "/vendor/lib/libsndmonitor.so"
+#define SND_MONITOR_PATH  "/vendor/lib/libsndmonitor_meizu.so"
 #endif
 static void *snd_mnt_lib_handle = NULL;
 
@@ -2704,9 +2704,9 @@ void audio_extn_source_track_get_parameters(const struct audio_device *adev,
 
 //START: SSREC_FEATURE ==========================================================
 #ifdef __LP64__
-#define SSREC_LIB_PATH  "/vendor/lib64/libssrec.so"
+#define SSREC_LIB_PATH  "/vendor/lib64/libssrec_meizu.so"
 #else
-#define SSREC_LIB_PATH  "/vendor/lib/libssrec.so"
+#define SSREC_LIB_PATH  "/vendor/lib/libssrec_meizu.so"
 #endif
 
 static void *ssrec_lib_handle = NULL;
@@ -2888,9 +2888,9 @@ struct stream_in *audio_extn_ssr_get_stream() {
 
 //START: COMPRESS_CAPTURE_FEATURE ================================================================
 #ifdef __LP64__
-#define COMPRESS_CAPTURE_PATH  "/vendor/lib64/libcomprcapture.so"
+#define COMPRESS_CAPTURE_PATH  "/vendor/lib64/libcomprcapture_meizu.so"
 #else
-#define COMPRESS_CAPTURE_PATH  "/vendor/lib/libcomprcapture.so"
+#define COMPRESS_CAPTURE_PATH  "/vendor/lib/libcomprcapture_meizu.so"
 #endif
 static void *compr_cap_lib_handle = NULL;
 
@@ -4060,9 +4060,9 @@ void audio_extn_fm_set_parameters(struct audio_device *adev,
 
 //START: HDMI_EDID =========================================================================
 #ifdef __LP64__
-#define HDMI_EDID_LIB_PATH  "/vendor/lib64/libhdmiedid.so"
+#define HDMI_EDID_LIB_PATH  "/vendor/lib64/libhdmiedid_meizu.so"
 #else
-#define HDMI_EDID_LIB_PATH  "/vendor/lib/libhdmiedid.so"
+#define HDMI_EDID_LIB_PATH  "/vendor/lib/libhdmiedid_meizu.so"
 #endif
 
 static void *hdmi_edid_lib_handle = NULL;
@@ -4592,9 +4592,9 @@ exit:
 //END: CUSTOM_STEREO =============================================================================
 // START: A2DP_OFFLOAD ===================================================================
 #ifdef __LP64__
-#define A2DP_OFFLOAD_LIB_PATH "/vendor/lib64/liba2dpoffload.so"
+#define A2DP_OFFLOAD_LIB_PATH "/vendor/lib64/liba2dpoffload_meizu.so"
 #else
-#define A2DP_OFFLOAD_LIB_PATH "/vendor/lib/liba2dpoffload.so"
+#define A2DP_OFFLOAD_LIB_PATH "/vendor/lib/liba2dpoffload_meizu.so"
 #endif
 
 static void *a2dp_lib_handle = NULL;
@@ -4871,15 +4871,15 @@ void audio_extn_sco_reset_configuration()
 // START: HFP ======================================================================
 #ifdef __LP64__
 #ifdef LINUX_ENABLED
-#define HFP_LIB_PATH "/usr/lib64/libhfp.so"
+#define HFP_LIB_PATH "/usr/lib64/libhfp_meizu.so"
 #else
-#define HFP_LIB_PATH "/vendor/lib64/libhfp.so"
+#define HFP_LIB_PATH "/vendor/lib64/libhfp_meizu.so"
 #endif
 #else
 #ifdef LINUX_ENABLED
-#define HFP_LIB_PATH "/usr/lib/libhfp.so"
+#define HFP_LIB_PATH "/usr/lib/libhfp_meizu.so"
 #else
-#define HFP_LIB_PATH "/vendor/lib/libhfp.so"
+#define HFP_LIB_PATH "/vendor/lib/libhfp_meizu.so"
 #endif
 #endif
 
@@ -5010,9 +5010,9 @@ int audio_extn_hfp_set_mic_mute2(struct audio_device *adev, bool state)
 
 // START: ICC ======================================================================
 #ifdef __LP64__
-#define ICC_LIB_PATH "/vendor/lib64/libicc.so"
+#define ICC_LIB_PATH "/vendor/lib64/libicc_meizu.so"
 #else
-#define ICC_LIB_PATH "/vendor/lib/libicc.so"
+#define ICC_LIB_PATH "/vendor/lib/libicc_meizu.so"
 #endif
 
 static void *icc_lib_handle = NULL;
@@ -5111,9 +5111,9 @@ void audio_extn_icc_set_parameters(struct audio_device *adev,
 
 // START: EXT_HW_PLUGIN ===================================================================
 #ifdef __LP64__
-#define EXT_HW_PLUGIN_LIB_PATH "/vendor/lib64/libexthwplugin.so"
+#define EXT_HW_PLUGIN_LIB_PATH "/vendor/lib64/libexthwplugin_meizu.so"
 #else
-#define EXT_HW_PLUGIN_LIB_PATH "/vendor/lib/libexthwplugin.so"
+#define EXT_HW_PLUGIN_LIB_PATH "/vendor/lib/libexthwplugin_meizu.so"
 #endif
 
 static void *ext_hw_plugin_lib_handle = NULL;
@@ -5677,9 +5677,9 @@ int audio_extn_cin_configure_input_stream(struct stream_in *in, struct audio_con
 
 // START: BATTERY_LISTENER ==================================================
 #ifdef __LP64__
-#define BATTERY_LISTENER_LIB_PATH "/vendor/lib64/libbatterylistener.so"
+#define BATTERY_LISTENER_LIB_PATH "/vendor/lib64/libbatterylistener_meizu.so"
 #else
-#define BATTERY_LISTENER_LIB_PATH "/vendor/lib/libbatterylistener.so"
+#define BATTERY_LISTENER_LIB_PATH "/vendor/lib/libbatterylistener_meizu.so"
 #endif
 
 static void *batt_listener_lib_handle = NULL;
@@ -5831,9 +5831,9 @@ bool audio_extn_is_hifi_filter_enabled(struct audio_device* adev, struct stream_
 
 // START: AUDIOZOOM_FEATURE =====================================================================
 #ifdef __LP64__
-#define AUDIOZOOM_LIB_PATH "/vendor/lib64/libaudiozoom.so"
+#define AUDIOZOOM_LIB_PATH "/vendor/lib64/libaudiozoom_meizu.so"
 #else
-#define AUDIOZOOM_LIB_PATH "/vendor/lib/libaudiozoom.so"
+#define AUDIOZOOM_LIB_PATH "/vendor/lib/libaudiozoom_meizu.so"
 #endif
 
 static void *audiozoom_lib_handle = NULL;
@@ -6409,9 +6409,9 @@ bool audio_extn_auto_hal_overwrite_priority_for_auto(struct stream_in *in)
 
 // START: Synth ======================================================================
 #ifdef __LP64__
-#define SYNTH_LIB_PATH "/vendor/lib64/libsynth.so"
+#define SYNTH_LIB_PATH "/vendor/lib64/libsynth_meizu.so"
 #else
-#define SYNTH_LIB_PATH "/vendor/lib/libsynth.so"
+#define SYNTH_LIB_PATH "/vendor/lib/libsynth_meizu.so"
 #endif
 
 static void *synth_lib_handle = NULL;

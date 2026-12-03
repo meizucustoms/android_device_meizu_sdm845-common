@@ -1,4 +1,5 @@
 # Audio
+ro.hardware.audio.primary=meizu
 af.fast_track_multiplier=1
 persist.vendor.audio.button_jack.profile=volume
 persist.vendor.audio.button_jack.switch=0
