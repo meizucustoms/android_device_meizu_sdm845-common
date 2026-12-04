@@ -7,15 +7,21 @@
 
 #include <aidl/vendor/lineage/livedisplay/BnSunlightEnhancement.h>
 
+#include "SysfsToggle.h"
+
 namespace aidl {
 namespace vendor {
 namespace lineage {
 namespace livedisplay {
 
+// Panel outdoor mode (Flyme "sunnyscreen")
 class SunlightEnhancement : public BnSunlightEnhancement {
   public:
-    ndk::ScopedAStatus getEnabled(bool* _aidl_return) override;
-    ndk::ScopedAStatus setEnabled(bool enabled) override;
+    ndk::ScopedAStatus getEnabled(bool* _aidl_return) override { return node_.get(_aidl_return); }
+    ndk::ScopedAStatus setEnabled(bool enabled) override { return node_.set(enabled); }
+
+  private:
+    const SysfsToggle node_{MZ_DSI_DISPLAY "sunnyscreen"};
 };
 
 }  // namespace livedisplay

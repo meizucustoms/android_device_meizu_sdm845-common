@@ -1,4 +1,6 @@
 on init
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display@17/dc_dimming
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display@17/dc_dimming
     chown system system /sys/devices/platform/soc/soc:qcom,dsi-display@17/sunnyscreen
     chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display@17/sunnyscreen
 
