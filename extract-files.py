@@ -48,6 +48,14 @@ lib_fixups: lib_fixups_user_type = {
         'com.qualcomm.qti.uceservice@2.0',
         'com.qualcomm.qti.uceservice@2.1',
         'libmmosal',
+        'vendor.qti.hardware.data.cne.internal.api@1.0',
+        'vendor.qti.hardware.data.cne.internal.constants@1.0',
+        'vendor.qti.hardware.data.cne.internal.server@1.0',
+        'vendor.qti.hardware.data.connection@1.0',
+        'vendor.qti.hardware.data.connection@1.1',
+        'vendor.qti.hardware.data.dynamicdds@1.0',
+        'vendor.qti.hardware.data.iwlan@1.0',
+        'vendor.qti.hardware.data.qmi@1.0',
         'vendor.qti.hardware.fm@1.0',
         'vendor.qti.hardware.radio.ims@1.0',
         'vendor.qti.hardware.radio.ims@1.1',
@@ -57,8 +65,6 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.ims.callinfo@1.0',
         'vendor.qti.ims.rcsconfig@1.0',
-        'vendor.qti.imsrtpservice@2.0',
-        'vendor.qti.imsrtpservice@2.1',
     ): lib_fixup_vendor_suffix,
 }
 
@@ -67,8 +73,6 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libwfdservice_shim.so'),
     'system_ext/etc/permissions/qcrilhook.xml': blob_fixup()
         .regex_replace('/product/framework/', '/system_ext/framework/'),
-    'system_ext/etc/permissions/qti_libpermissions.xml': blob_fixup()
-        .regex_replace('name="android.hidl.manager-V1.0-java', 'name="android.hidl.manager@1.0-java'),
     'system_ext/lib/libwfdmmsrc_system.so': blob_fixup()
         .add_needed('libgui_shim.so'),
     'system_ext/lib/libwfdservice.so': blob_fixup()
