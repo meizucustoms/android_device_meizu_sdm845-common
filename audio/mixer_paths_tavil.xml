@@ -3320,4 +3320,462 @@
     </path>
     <!-- factory test end -->
 
+
+    <!-- Usecases on the QUAT_MI2S_RX backends named in audio_platform_info.xml -->
+    <path name="audio-playback-voip handset">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-playback-voip voice-handset">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-playback-voip voice-speaker">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-playback-voip voice-speaker-2">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-playback-voip speaker-reverse">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-playback-voip voice-tty-hco-handset">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-playback-voip speaker">
+        <path name="audio-playback-voip receiver" />
+    </path>
+
+    <path name="audio-ull-playback handset">
+        <path name="audio-ull-playback receiver" />
+    </path>
+
+    <path name="audio-ull-playback voice-handset">
+        <path name="audio-ull-playback receiver" />
+    </path>
+
+    <path name="audio-ull-playback voice-speaker">
+        <path name="audio-ull-playback receiver" />
+    </path>
+
+    <path name="audio-ull-playback voice-speaker-2">
+        <path name="audio-ull-playback receiver" />
+    </path>
+
+    <path name="audio-ull-playback speaker-reverse">
+        <path name="audio-ull-playback receiver" />
+    </path>
+
+    <path name="audio-ull-playback voice-tty-hco-handset">
+        <path name="audio-ull-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback handset">
+        <path name="compress-offload-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback voice-handset">
+        <path name="compress-offload-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback voice-speaker">
+        <path name="compress-offload-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback voice-speaker-2">
+        <path name="compress-offload-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback speaker-reverse">
+        <path name="compress-offload-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback voice-tty-hco-handset">
+        <path name="compress-offload-playback receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 handset">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 voice-handset">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 voice-speaker">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 voice-speaker-2">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 speaker-reverse">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 voice-tty-hco-handset">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback2 speaker">
+        <path name="compress-offload-playback2 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 handset">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 voice-handset">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 voice-speaker">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 voice-speaker-2">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 speaker-reverse">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 voice-tty-hco-handset">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback3 speaker">
+        <path name="compress-offload-playback3 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 handset">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 voice-handset">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 voice-speaker">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 voice-speaker-2">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 speaker-reverse">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 voice-tty-hco-handset">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback4 speaker">
+        <path name="compress-offload-playback4 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 handset">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 voice-handset">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 voice-speaker">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 voice-speaker-2">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 speaker-reverse">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 voice-tty-hco-handset">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback5 speaker">
+        <path name="compress-offload-playback5 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 handset">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 voice-handset">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 voice-speaker">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 voice-speaker-2">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 speaker-reverse">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 voice-tty-hco-handset">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback6 speaker">
+        <path name="compress-offload-playback6 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 handset">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 voice-handset">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 voice-speaker">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 voice-speaker-2">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 speaker-reverse">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 voice-tty-hco-handset">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback7 speaker">
+        <path name="compress-offload-playback7 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 handset">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 voice-handset">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 voice-speaker">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 voice-speaker-2">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 speaker-reverse">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 voice-tty-hco-handset">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback8 speaker">
+        <path name="compress-offload-playback8 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 handset">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 voice-handset">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 voice-speaker">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 voice-speaker-2">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 speaker-reverse">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 voice-tty-hco-handset">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-offload-playback9 speaker">
+        <path name="compress-offload-playback9 receiver" />
+    </path>
+
+    <path name="compress-voip-call handset">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="compress-voip-call voice-handset">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="compress-voip-call voice-speaker">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="compress-voip-call voice-speaker-2">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="compress-voip-call speaker-reverse">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="compress-voip-call voice-tty-hco-handset">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="compress-voip-call speaker">
+        <path name="compress-voip-call receiver" />
+    </path>
+
+    <path name="deep-buffer-playback handset">
+        <path name="deep-buffer-playback receiver" />
+    </path>
+
+    <path name="deep-buffer-playback voice-handset">
+        <path name="deep-buffer-playback receiver" />
+    </path>
+
+    <path name="deep-buffer-playback voice-speaker">
+        <path name="deep-buffer-playback receiver" />
+    </path>
+
+    <path name="deep-buffer-playback voice-speaker-2">
+        <path name="deep-buffer-playback receiver" />
+    </path>
+
+    <path name="deep-buffer-playback speaker-reverse">
+        <path name="deep-buffer-playback receiver" />
+    </path>
+
+    <path name="deep-buffer-playback voice-tty-hco-handset">
+        <path name="deep-buffer-playback receiver" />
+    </path>
+
+    <path name="low-latency-playback handset">
+        <path name="low-latency-playback receiver" />
+    </path>
+
+    <path name="low-latency-playback voice-handset">
+        <path name="low-latency-playback receiver" />
+    </path>
+
+    <path name="low-latency-playback voice-speaker">
+        <path name="low-latency-playback receiver" />
+    </path>
+
+    <path name="low-latency-playback voice-speaker-2">
+        <path name="low-latency-playback receiver" />
+    </path>
+
+    <path name="low-latency-playback speaker-reverse">
+        <path name="low-latency-playback receiver" />
+    </path>
+
+    <path name="low-latency-playback voice-tty-hco-handset">
+        <path name="low-latency-playback receiver" />
+    </path>
+
+    <path name="mmap-playback handset">
+        <path name="mmap-playback receiver" />
+    </path>
+
+    <path name="mmap-playback voice-handset">
+        <path name="mmap-playback receiver" />
+    </path>
+
+    <path name="mmap-playback voice-speaker">
+        <path name="mmap-playback receiver" />
+    </path>
+
+    <path name="mmap-playback voice-speaker-2">
+        <path name="mmap-playback receiver" />
+    </path>
+
+    <path name="mmap-playback speaker-reverse">
+        <path name="mmap-playback receiver" />
+    </path>
+
+    <path name="mmap-playback voice-tty-hco-handset">
+        <path name="mmap-playback receiver" />
+    </path>
+
+    <path name="voicemmode1-call handset">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode1-call voice-handset">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode1-call voice-speaker">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode1-call voice-speaker-2">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode1-call speaker-reverse">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode1-call voice-tty-hco-handset">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode1-call speaker">
+        <path name="voicemmode1-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call handset">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call voice-handset">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call voice-speaker">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call voice-speaker-2">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call speaker-reverse">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call voice-tty-hco-handset">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
+    <path name="voicemmode2-call speaker">
+        <path name="voicemmode2-call receiver" />
+    </path>
+
 </mixer>
