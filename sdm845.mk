@@ -194,8 +194,9 @@ PRODUCT_PACKAGES += \
     fastbootd
 
 # Fingerprint
-#PRODUCT_PACKAGES += \
-#    android.hardware.biometrics.fingerprint-service.meizu
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.meizu \
+    libudfpshandler
 
 # GNSS
 PRODUCT_COPY_FILES += \
