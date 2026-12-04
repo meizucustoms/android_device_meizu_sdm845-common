@@ -24,3 +24,12 @@ allow hal_fingerprint_default sysfs_graphics:lnk_file read;
 allow hal_fingerprint_default vendor_data_file:dir rw_dir_perms;
 type_transition hal_fingerprint_default vendor_data_file:file fingerprint_data_file;
 type_transition hal_fingerprint_default vendor_data_file:dir fingerprint_data_file;
+
+r_dir_file(hal_fingerprint_default, proc_mz_info)
+
+dontaudit hal_fingerprint_default system_prop:file r_file_perms;
+
+# The Goodix module keeps match statistics in /data, it doesn't need them
+dontaudit hal_fingerprint_default rootfs:dir r_dir_perms;
+dontaudit hal_fingerprint_default system_data_root_file:dir rw_dir_perms;
+dontaudit hal_fingerprint_default system_data_root_file:file create_file_perms;

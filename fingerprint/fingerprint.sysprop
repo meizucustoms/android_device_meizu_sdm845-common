@@ -3,6 +3,15 @@
 module: "android.fingerprint.meizu.FingerprintHalProperties"
 owner: Vendor
 
+# fingerprint HAL module class to use, like goodix (default: try all known)
+prop {
+    prop_name: "vendor.fingerprint.module"
+    type: String
+    scope: Internal
+    access: ReadWrite
+    api_name: "module"
+}
+
 # type of fingerprint sensor (default: none)
 prop {
     prop_name: "persist.vendor.fingerprint.type"

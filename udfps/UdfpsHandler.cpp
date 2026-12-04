@@ -10,6 +10,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 
 #include <dlfcn.h>
 #include <unistd.h>
@@ -86,7 +87,11 @@ typedef int (*StellerNotifyFn)(void* device, uint32_t status, uint32_t value, Sy
 
 class MeizuUdfpsHandler : public UdfpsHandler {
   public:
-    MeizuUdfpsHandler() {
+    /*
+     * notifyAfterHbm: the module captures as soon as it hears of the finger and
+     * ignores NOTIFY_HBM_ON, so it has to wait for HBM.
+     */
+    explicit MeizuUdfpsHandler(bool notifyAfterHbm = false) : mNotifyAfterHbm(notifyAfterHbm) {
         mWorker = std::thread(&MeizuUdfpsHandler::workerLoop, this);
     }
 
@@ -133,16 +138,19 @@ class MeizuUdfpsHandler : public UdfpsHandler {
          * spot, so switch HBM on for every touch.
          */
         /*
-         * Only tell the module about the finger once HBM is up: it only waits
-         * ~120 ms for NOTIFY_HBM_ON, less than SystemUI takes to show the
-         * pressed layer that the kernel enters HBM with while enrolling or
-         * when the display has to leave doze first (~200 ms).
+         * Only tell the module about the finger once HBM is up: Goodix
+         * captures right away, and the Synaptics module only waits ~120 ms
+         * for NOTIFY_HBM_ON, less than SystemUI takes to show the pressed
+         * layer that the kernel enters HBM with while enrolling or when the
+         * display has to leave doze first (~200 ms).
          */
         queue(Action::HBM_WAIT);
-        if (mEnrolling) {
+        if (mNotifyAfterHbm || mEnrolling) {
             queue(Action::SETTLE);
             queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
-            queue(Action::NOTIFY, NOTIFY_HBM_ON);
+            if (!mNotifyAfterHbm) {
+                queue(Action::NOTIFY, NOTIFY_HBM_ON);
+            }
         } else {
             queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
             queue(Action::HBM_ON);
@@ -178,7 +186,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
         return false;
     }
 
-  private:
+  protected:
     enum class Action { NOTIFY, HBM_ON, HBM_WAIT, SETTLE, HBM_OFF, QUIT };
     struct Work {
         Action action;
@@ -195,7 +203,9 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     }
 
     fingerprint_device_t* mDevice = nullptr;
+    const bool mNotifyAfterHbm;
 
+  private:
     static int eventCallback(SynaEvent* event, void* cookie) {
         auto* self = static_cast<MeizuUdfpsHandler*>(cookie);
 
@@ -313,7 +323,15 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     std::thread mWorker;
 };
 
+class GoodixUdfpsHandler : public MeizuUdfpsHandler {
+  public:
+    GoodixUdfpsHandler() : MeizuUdfpsHandler(true) {}
+};
+
 static UdfpsHandler* create() {
+    if (android::base::GetProperty("persist.vendor.sys.fp.vendor", "") == "goodix") {
+        return new GoodixUdfpsHandler();
+    }
     return new MeizuUdfpsHandler();
 }
 

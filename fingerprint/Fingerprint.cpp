@@ -32,7 +32,7 @@ typedef struct fingerprint_hal {
     const char* class_name;
 } fingerprint_hal_t;
 
-static const fingerprint_hal_t kModules[] = {{"syna"}};
+static const fingerprint_hal_t kModules[] = {{"goodix"}, {"syna"}};
 
 }  // namespace
 
@@ -45,7 +45,12 @@ Fingerprint::Fingerprint(std::shared_ptr<FingerprintConfig> config) : mConfig(st
     if (mDevice) {
         ALOGI("fingerprint HAL already opened");
     } else {
+        std::string configModule = mConfig->get<std::string>("module");
         for (auto& [module] : kModules) {
+            if (!configModule.empty() && configModule != module) {
+                continue;
+            }
+
             std::string class_name;
             std::string class_module_id;
 
