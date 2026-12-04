@@ -354,8 +354,19 @@ vendor/lib/hw/vendor.qti.esepowermanager@1.0-impl.so
 vendor/lib/vendor.qti.esepowermanager@1.0.so
 
 # Fingerprint
-#vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so
-#vendor/lib64/hw/fingerprint.syna.so:vendor/lib64/hw/fingerprint.syna.sdm845.so
+vendor/etc/fp.cfg
+vendor/firmware/mzfp64.mdt
+vendor/firmware/mzfp64.b00
+vendor/firmware/mzfp64.b01
+vendor/firmware/mzfp64.b02
+vendor/firmware/mzfp64.b03
+vendor/firmware/mzfp64.b04
+vendor/firmware/mzfp64.b05
+vendor/firmware/mzfp64.b06
+vendor/firmware/mzfp64.b07
+vendor/lib64/hw/fingerprint.syna.so:vendor/lib64/hw/fingerprint.syna.sdm845.so;FIX_SONAME
+vendor/lib64/libvfmtztransport.so
+#vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so;FIX_SONAME
 #vendor/lib64/libgf_ca.so
 #vendor/lib64/libgf_hal.so
 #vendor/lib64/libgoodixhwfingerprint.so

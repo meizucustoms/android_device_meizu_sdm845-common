@@ -125,6 +125,10 @@ persist.vendor.dpmhalservice.enable=1
 # DRM
 drm.service.enabled=true
 
+# Fingerprint
+persist.vendor.fingerprint.sensor_location=540|1686|93
+persist.vendor.fingerprint.type=udfps_optical
+
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
 

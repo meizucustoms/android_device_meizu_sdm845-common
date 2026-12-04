@@ -117,6 +117,8 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .add_needed('libui_shim.so')
         .remove_needed('libandroid.so'),
+    'vendor/lib64/hw/fingerprint.syna.sdm845.so': blob_fixup()
+        .binary_regex_replace(b'/data/fpdata', b'/data/vendor'),
     'vendor/lib/camera/components/com.inv.node.eis.so': blob_fixup()
         .binary_regex_replace(b'system/etc/vstab_db_0_1080p_video_30fps.config',
                               b'vendor/etc/vstab_db_0_1080p_video_30fps.config')
