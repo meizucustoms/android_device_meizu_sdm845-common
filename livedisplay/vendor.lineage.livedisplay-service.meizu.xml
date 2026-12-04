@@ -3,6 +3,7 @@
         <name>vendor.lineage.livedisplay</name>
         <version>1</version>
         <fqname>IAntiFlicker/default</fqname>
+        <fqname>IDisplayModes/default</fqname>
         <fqname>ISunlightEnhancement/default</fqname>
     </hal>
 </manifest>

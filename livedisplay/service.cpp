@@ -6,6 +6,7 @@
 #define LOG_TAG "vendor.lineage.livedisplay-service.meizu"
 
 #include "AntiFlicker.h"
+#include "DisplayModes.h"
 #include "SunlightEnhancement.h"
 
 #include <android-base/logging.h>
@@ -13,6 +14,7 @@
 #include <android/binder_process.h>
 
 using aidl::vendor::lineage::livedisplay::AntiFlicker;
+using aidl::vendor::lineage::livedisplay::DisplayModes;
 using aidl::vendor::lineage::livedisplay::SunlightEnhancement;
 
 template <typename T>
@@ -28,6 +30,7 @@ int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(0);
 
     addService<AntiFlicker>();
+    addService<DisplayModes>();
     addService<SunlightEnhancement>();
 
     ABinderProcess_joinThreadPool();

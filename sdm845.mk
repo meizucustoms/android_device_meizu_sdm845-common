@@ -257,6 +257,9 @@ PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.meizu \
     vendor.lineage.livedisplay-service.sdm
 
+# Panel color modes come from the Meizu service, QDCM only has eye care levels
+$(call soong_config_set,livedisplay_sdm,enable_dm,false)
+
 # Media
 PRODUCT_PACKAGES += \
     libc2dcolorconvert \
