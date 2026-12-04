@@ -492,16 +492,6 @@ service irsc_util /vendor/bin/irsc_util "/vendor/etc/sec_config"
     user root
     oneshot
 
-service vendor.rmt_storage /vendor/bin/rmt_storage
-    class core
-    user root
-    shutdown critical
-    ioprio rt 0
-
-service vendor.tftp_server /vendor/bin/tftp_server
-   class core
-   user root
-
 service vendor.port-bridge /system/vendor/bin/port-bridge
     class main
     user radio
@@ -570,11 +560,6 @@ service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
 
 on property:ro.vendor.ril.mbn_copy_completed=1
     write /data/vendor/radio/copy_complete 1
-
-service mmbn-daemon /vendor/bin/mmbn-daemon
-    class main
-    disabled
-    oneshot
 
 service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf
     class core
