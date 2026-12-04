@@ -10,3 +10,7 @@ get_prop(hal_sensors_default, sensors_prop)
 userdebug_or_eng(`
   get_prop(hal_sensors_default, sensors_dbg_prop)
 ')
+
+# UDFPS sensor
+allow hal_sensors_default sysfs_mz_gesture:file r_file_perms;
+get_prop(hal_sensors_default, vendor_default_prop)

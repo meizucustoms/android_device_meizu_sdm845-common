@@ -839,7 +839,6 @@ vendor/etc/sensors/config/sns_smd.json
 vendor/etc/sensors/config/sns_tilt.json
 vendor/etc/sensors/config/sns_tilt_to_wake.json
 vendor/etc/sensors/config/stk3x2x_0.json
-vendor/etc/sensors/hals.conf
 
 # Snapdragon Computer Vision Engine
 vendor/etc/scve/facereco/gModel.dat

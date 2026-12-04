@@ -1,0 +1,11 @@
+on early-boot
+    # Meizu gesture hub (kernel mz_gesture)
+    chown system system /sys/devices/platform/mx-gs/gesture_control
+    chmod 0660 /sys/devices/platform/mx-gs/gesture_control
+    chown system system /sys/devices/platform/mx-gs/double_tap
+    chmod 0660 /sys/devices/platform/mx-gs/double_tap
+
+service vendor.touch-hal /vendor/bin/hw/vendor.lineage.touch-service.meizu_sdm845
+    class hal
+    user system
+    group system

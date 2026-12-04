@@ -1,0 +1,5 @@
+# Meizu gesture hub (kernel mz_gesture), stock Flyme scan codes.
+# Double tap wakes the device, the other gestures (0x280-0x29a) are
+# matched by scan code in LineageParts, 626 (finger on the in-display
+# sensor) is consumed by the UDFPS sensor HAL.
+key 624   WAKEUP
