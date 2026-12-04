@@ -316,7 +316,9 @@ PRODUCT_PACKAGES += \
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-impl:64 \
-    android.hardware.sensors@1.0-service
+    android.hardware.sensors@1.0-service \
+    sensors.udfps_meizu \
+    sensors_hals.conf
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
