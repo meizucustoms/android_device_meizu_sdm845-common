@@ -250,6 +250,7 @@ PRODUCT_PACKAGES += \
 
 # LiveDisplay
 PRODUCT_PACKAGES += \
+    vendor.lineage.livedisplay-service.meizu \
     vendor.lineage.livedisplay-service.sdm
 
 # Media
