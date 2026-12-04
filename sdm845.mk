@@ -197,6 +197,9 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.meizu \
     libudfpshandler
 
+$(call soong_config_set,qtidisplay,udfps,true)
+$(call soong_config_set,surfaceflinger,udfps_lib,//device/meizu/sdm845-common:libudfps_extension.meizu)
+
 # GNSS
 PRODUCT_PACKAGES += \
     android.hardware.gnss@2.1.vendor
