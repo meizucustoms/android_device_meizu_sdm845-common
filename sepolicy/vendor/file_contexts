@@ -63,6 +63,7 @@
 # Root extra symlink
 /firmware(/.*)?                               u:object_r:vendor_firmware_file:s0
 /bt_firmware(/.*)?                            u:object_r:vendor_firmware_file:s0
+/persist(/.*)?                                u:object_r:mnt_vendor_file:s0
 
 # Sensors nodes
 /sys/devices/virtual/touch/tp_dev/fp_state                                                              u:object_r:sysfs_sensors:s0
