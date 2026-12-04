@@ -10,6 +10,7 @@ cc_binary {
     vendor: true,
     relative_install_path: "hw",
     srcs: [
+        "DisplayModes.cpp",
         "service.cpp",
     ],
     shared_libs: [
