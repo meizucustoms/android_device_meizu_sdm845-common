@@ -229,6 +229,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/himax-touchscreen.kl:system/usr/keylayout/himax-touchscreen.kl \
     $(LOCAL_PATH)/keylayout/main_touch.kl:system/usr/keylayout/main_touch.kl \
     $(LOCAL_PATH)/keylayout/ndt.kl:system/usr/keylayout/ndt.kl \
+    $(LOCAL_PATH)/keylayout/synaptics_dsx.kl:system/usr/keylayout/synaptics_dsx.kl \
     $(LOCAL_PATH)/keylayout/touchpanel-input.kl:system/usr/keylayout/touchpanel-input.kl
 
 # Input
