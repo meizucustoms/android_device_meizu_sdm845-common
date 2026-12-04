@@ -177,6 +177,9 @@ exit:
         fp_disable_snd_device(adev, SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK);
         list_remove(&uc_info_tx->list);
         free(uc_info_tx);
+
+        audio_route_reset_and_update_path(adev->audio_route,
+                               fp_platform_get_snd_device_name(snd_device));
     }
 
     pthread_mutex_unlock(&handle.fb_prot_mutex);
@@ -205,7 +208,11 @@ void spkr_prot_stop_processing(snd_device_t snd_device) {
         list_remove(&uc_info_tx->list);
         free(uc_info_tx);
 
-        audio_route_reset_path(adev->audio_route,
+        /*
+         * Undo the apply_and_update in spkr_prot_start_processing(), so the
+         * amp controls' active count drops and they get written back.
+         */
+        audio_route_reset_and_update_path(adev->audio_route,
                                fp_platform_get_snd_device_name(snd_device));
     }
 
