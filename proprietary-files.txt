@@ -391,7 +391,23 @@ vendor/lib/vendor.qti.esepowermanager@1.0.so|23c478415e7436749a70f1666e7c2ab4781
 vendor/lib64/hw/vendor.qti.esepowermanager@1.0-impl.so|0210eedb323d2d08e676c0318b58f4d71289ef6a
 vendor/lib64/vendor.qti.esepowermanager@1.0.so|f54548d8a5edc727bf23a09ff4068bc31e581008
 
-# Fingerprint
+# Fingerprint (Goodix)
+vendor/firmware/image/mzfp64.b00
+vendor/firmware/image/mzfp64.b01
+vendor/firmware/image/mzfp64.b02
+vendor/firmware/image/mzfp64.b03
+vendor/firmware/image/mzfp64.b04
+vendor/firmware/image/mzfp64.b05
+vendor/firmware/image/mzfp64.b06
+vendor/firmware/image/mzfp64.b07
+vendor/firmware/image/mzfp64.mdt
+vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so;FIX_SONAME|2a74ae47de5b9de5d7d2c8c9a606f593b62c8838|45c5f5b596ab87e60fa88977bac05001e9791f61
+vendor/lib64/libgf_ca.so|17566e57983878838a54039c98c7d09407d2ff66|ea20f800d57f861b3dc69d2e6239568e276ba1b5
+vendor/lib64/libgf_hal.so|1e5a5992b3c6fffe005f377f05d1152ffb392610|18ff80c0baab331e8166bb589ac21113ecdbe914
+vendor/lib64/libgoodixhwfingerprint.so|07e1306b7e01e1ef2fd594286d001b24e8e98471|1a1cb9cd946a3d264ef49bac62be7f56dfa5ab9c
+vendor/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so|c712378915cd320a0a56a80b5875bd9b96da464e|5104ee30de973602a4f4f51317ecd965eca4ed91
+
+# Fingerprint (Synaptics)
 vendor/etc/fp.cfg
 vendor/firmware/mzfp64.b00
 vendor/firmware/mzfp64.b01
@@ -404,10 +420,6 @@ vendor/firmware/mzfp64.b07
 vendor/firmware/mzfp64.mdt
 vendor/lib64/hw/fingerprint.syna.so:vendor/lib64/hw/fingerprint.syna.sdm845.so;FIX_SONAME|e15e6c24ecb59c86d349280fd368892be269679d|8d04b24df4d48ae215478eb9f9268e9f8129654f
 vendor/lib64/libvfmtztransport.so
-#vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so;FIX_SONAME
-#vendor/lib64/libgf_ca.so
-#vendor/lib64/libgf_hal.so
-#vendor/lib64/libgoodixhwfingerprint.so
 
 ## FM - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 product/lib64/vendor.qti.hardware.fm@1.0.so:system_ext/lib64/vendor.qti.hardware.fm@1.0.so|e0dca50dce6d1d6588e502c1a576a3ca3be7779a

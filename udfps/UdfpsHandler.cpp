@@ -9,6 +9,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 
 #include <dlfcn.h>
 #include <unistd.h>
@@ -69,7 +70,8 @@ typedef int (*StellerNotifyFn)(void* device, uint32_t status, uint32_t value, Sy
 
 class MeizuUdfpsHandler : public UdfpsHandler {
   public:
-    MeizuUdfpsHandler() {
+    /* notifyAfterHbm: the module captures right away and ignores NOTIFY_HBM_ON */
+    explicit MeizuUdfpsHandler(bool notifyAfterHbm = false) : mNotifyAfterHbm(notifyAfterHbm) {
         mWorker = std::thread(&MeizuUdfpsHandler::workerLoop, this);
     }
 
@@ -111,12 +113,14 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     void onFingerDown(uint32_t /*x*/, uint32_t /*y*/, float /*minor*/, float /*major*/) {
         android::base::WriteStringToFile("1", kQosPath);
         /* The module only requests HBM while authenticating */
-        /* Report the finger once HBM is up, the module waits only ~120 ms for it */
+        /* Report the finger once HBM is up: Goodix captures at once, Synaptics waits ~120 ms */
         queue(Action::HBM_WAIT);
-        if (mEnrolling) {
+        if (mNotifyAfterHbm || mEnrolling) {
             queue(Action::SETTLE);
             queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
-            queue(Action::NOTIFY, NOTIFY_HBM_ON);
+            if (!mNotifyAfterHbm) {
+                queue(Action::NOTIFY, NOTIFY_HBM_ON);
+            }
         } else {
             queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
             queue(Action::HBM_ON);
@@ -149,7 +153,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
         return false;
     }
 
-  private:
+  protected:
     enum class Action { NOTIFY, HBM_ON, HBM_WAIT, SETTLE, HBM_OFF, QUIT };
     struct Work {
         Action action;
@@ -166,7 +170,9 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     }
 
     fingerprint_device_t* mDevice = nullptr;
+    const bool mNotifyAfterHbm;
 
+  private:
     static int eventCallback(SynaEvent* event, void* cookie) {
         auto* self = static_cast<MeizuUdfpsHandler*>(cookie);
 
@@ -284,7 +290,15 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     std::thread mWorker;
 };
 
+class GoodixUdfpsHandler : public MeizuUdfpsHandler {
+  public:
+    GoodixUdfpsHandler() : MeizuUdfpsHandler(true) {}
+};
+
 static UdfpsHandler* create() {
+    if (android::base::GetProperty("persist.vendor.sys.fp.vendor", "") == "goodix") {
+        return new GoodixUdfpsHandler();
+    }
     return new MeizuUdfpsHandler();
 }
 

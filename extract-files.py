@@ -36,7 +36,7 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
-        'libvendor.goodix.hardware.biometrics.fingerprint@2.1',
+        'ld-android',
         'libwifi-hal-ctrl',
     ): lib_fixup_remove,
     (
@@ -116,6 +116,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libdualcam_video_optical_zoom.so',
         'vendor/lib/libmms_gyro_vstab.so',
         'vendor/lib/libmms_gyro_vstab_auth.so',
+        'vendor/lib64/libgf_ca.so',
     ): blob_fixup()
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     (
@@ -131,8 +132,39 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libmedia.so'),
     'vendor/lib/soundfx/liblivemusicMz.so': blob_fixup()
         .add_needed('liblog.so'),
+    'vendor/lib64/hw/fingerprint.goodix.sdm845.so': blob_fixup()
+        # Linked but unused
+        .remove_needed('libbacktrace.so')
+        .remove_needed('libkeymaster_messages.so')
+        .remove_needed('ld-android.so')
+        .remove_needed('libkeystore_binder.so')
+        .remove_needed('liblzma.so')
+        .remove_needed('libsoftkeymaster.so')
+        .remove_needed('libsoftkeymasterdevice.so')
+        .remove_needed('libunwind.so')
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     'vendor/lib64/hw/fingerprint.syna.sdm845.so': blob_fixup()
         .binary_regex_replace(b'/data/fpdata', b'/data/vendor'),
+    'vendor/lib64/libgf_hal.so': blob_fixup()
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so')
+        .binary_regex_replace(b'/data/gf_data/', b'/data/vendor//'),
+    (
+        'vendor/lib64/libgoodixhwfingerprint.so',
+        'vendor/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so',
+    ): blob_fixup()
+        # Linked but unused
+        .remove_needed('libbacktrace.so')
+        .remove_needed('libkeymaster_messages.so')
+        .remove_needed('ld-android.so')
+        .remove_needed('libkeystore_binder.so')
+        .remove_needed('liblzma.so')
+        .remove_needed('libsoftkeymaster.so')
+        .remove_needed('libsoftkeymasterdevice.so')
+        .remove_needed('libunwind.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('android.hidl.base@1.0.so')
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so')
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
     (
         'vendor/lib64/libwvhidl.so',
         'vendor/lib64/mediadrm/libwvdrmengine.so',
