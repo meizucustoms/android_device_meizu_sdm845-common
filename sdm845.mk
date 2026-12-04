@@ -231,6 +231,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/ndt.kl:system/usr/keylayout/ndt.kl \
     $(LOCAL_PATH)/keylayout/touchpanel-input.kl:system/usr/keylayout/touchpanel-input.kl
 
+# Input
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch-service.meizu_sdm845
+
 # IPA
 PRODUCT_PACKAGES += \
     ipacm \

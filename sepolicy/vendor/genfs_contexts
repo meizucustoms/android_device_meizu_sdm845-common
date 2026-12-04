@@ -18,3 +18,4 @@ genfscon sysfs /devices/platform/vendor/vendor:extcon_usb1/extcon/extcon3/cable.
 genfscon sysfs /devices/platform/soc/soc:steller/qos_set                  u:object_r:sysfs_fingerprint:s0
 genfscon sysfs /devices/platform/soc/soc:steller/hbm_set                  u:object_r:sysfs_fingerprint:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display@17/hbm          u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/mx-gs u:object_r:sysfs_mz_gesture:s0
