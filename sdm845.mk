@@ -190,8 +190,8 @@ PRODUCT_PACKAGES += \
 TARGET_BOARD_FASTBOOT_INFO_FILE := $(LOCAL_PATH)/fastboot-info.txt
 
 # Fingerprint
-#PRODUCT_PACKAGES += \
-#    android.hardware.biometrics.fingerprint-service.meizu
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.meizu
 
 # GNSS
 PRODUCT_COPY_FILES += \

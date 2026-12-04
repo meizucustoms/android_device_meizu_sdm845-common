@@ -15,3 +15,6 @@ genfscon sysfs /devices/platform/soc/soc:fingerprint_goodix/proximity_state    u
 
 genfscon sysfs /devices/platform/vendor/vendor:extcon_usb1/extcon/extcon3/cable.0/     u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/vendor/vendor:extcon_usb1/extcon/extcon3/cable.1/     u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/soc/soc:steller/qos_set                  u:object_r:sysfs_fingerprint:s0
+genfscon sysfs /devices/platform/soc/soc:steller/hbm_set                  u:object_r:sysfs_fingerprint:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display@17/hbm          u:object_r:sysfs_graphics:s0

@@ -255,6 +255,8 @@ on boot
     chmod 0660 /sys/bus/platform/devices/soc:fingerprint_fpc/vreg_op_cnt
 
     chown system system /sys/devices/platform/soc/soc:fingerprint_goodix/proximity_state
+    chown system system /sys/class/meizu/fp/qos_set
+    chown system system /sys/class/meizu/fp/hbm_set
 
     chmod 0666 /dev/input/event2
 
@@ -421,6 +423,11 @@ on post-fs-data
     mkdir /data/vendor/goodix/gf_data/enroll 0770 system system
     mkdir /data/vendor/syna 0770 system system
     mkdir /data/vendor/syna/ist/ 0770 system system
+    # fingerprint.syna.so is patched to use /data/vendor instead of /data/fpdata
+    mkdir /data/vendor/ist 0770 system system
+    copy /vendor/etc/fp.cfg /data/vendor/fp.cfg
+    chown system system /data/vendor/fp.cfg
+    chmod 0660 /data/vendor/fp.cfg
     chown system system /data/vendor
 
 on property:ro.boot.dp=0x0
