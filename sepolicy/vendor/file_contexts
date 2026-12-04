@@ -74,3 +74,6 @@
 
 # Touch
 /vendor/bin/hw/vendor\.lineage\.touch-service\.meizu_sdm845 u:object_r:hal_lineage_touch_default_exec:s0
+
+# LiveDisplay
+/vendor/bin/hw/vendor\.lineage\.livedisplay-service\.meizu u:object_r:hal_lineage_livedisplay_sysfs_exec:s0

@@ -1,0 +1,8 @@
+on init
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display@17/sunnyscreen
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display@17/sunnyscreen
+
+service vendor.livedisplay-meizu /vendor/bin/hw/vendor.lineage.livedisplay-service.meizu
+    class hal
+    user system
+    group system
