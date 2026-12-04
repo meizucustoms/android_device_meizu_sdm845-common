@@ -387,7 +387,7 @@ vendor/lib64/vendor.qti.esepowermanager@1.0.so
 vendor/lib/hw/vendor.qti.esepowermanager@1.0-impl.so
 vendor/lib/vendor.qti.esepowermanager@1.0.so
 
-# Fingerprint
+# Fingerprint (Synaptics)
 vendor/etc/fp.cfg
 vendor/firmware/mzfp64.mdt
 vendor/firmware/mzfp64.b00
@@ -400,10 +400,22 @@ vendor/firmware/mzfp64.b06
 vendor/firmware/mzfp64.b07
 vendor/lib64/hw/fingerprint.syna.so:vendor/lib64/hw/fingerprint.syna.sdm845.so;FIX_SONAME
 vendor/lib64/libvfmtztransport.so
-#vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so;FIX_SONAME
-#vendor/lib64/libgf_ca.so
-#vendor/lib64/libgf_hal.so
-#vendor/lib64/libgoodixhwfingerprint.so
+
+# Fingerprint (Goodix)
+vendor/firmware/image/mzfp64.mdt
+vendor/firmware/image/mzfp64.b00
+vendor/firmware/image/mzfp64.b01
+vendor/firmware/image/mzfp64.b02
+vendor/firmware/image/mzfp64.b03
+vendor/firmware/image/mzfp64.b04
+vendor/firmware/image/mzfp64.b05
+vendor/firmware/image/mzfp64.b06
+vendor/firmware/image/mzfp64.b07
+vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.sdm845.so;FIX_SONAME
+vendor/lib64/libgf_ca.so
+vendor/lib64/libgf_hal.so
+vendor/lib64/libgoodixhwfingerprint.so
+vendor/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so
 
 # FM - from beryllium V12.0.3.0.QEJMIXM
 system/lib64/fm_helium.so:system_ext/lib64/fm_helium.so

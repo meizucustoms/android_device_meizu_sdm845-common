@@ -114,6 +114,9 @@ class MeizuUdfpsHandler : public UdfpsHandler {
 
         mStellerNotify = reinterpret_cast<StellerNotifyFn>(extensions[kStellerNotifyIndex]);
 
+        /* Goodix captures right away and ignores NOTIFY_HBM_ON */
+        mNotifyAfterHbm = dlsym(module->dso, "GoodixNotify") != nullptr;
+
         /* The module assumes the screen is on until told otherwise */
         queue(Action::NOTIFY, NOTIFY_SCREEN_ON);
     }
@@ -125,8 +128,13 @@ class MeizuUdfpsHandler : public UdfpsHandler {
          * authenticating; enrollment relies on the caller lighting the
          * spot, so switch HBM on for every touch.
          */
-        queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
-        queue(Action::HBM_ON);
+        if (mNotifyAfterHbm) {
+            queue(Action::HBM_ON);
+            queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
+        } else {
+            queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
+            queue(Action::HBM_ON);
+        }
     }
 
     void onFingerUp() {
@@ -258,6 +266,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
 
     fingerprint_device_t* mDevice = nullptr;
     StellerNotifyFn mStellerNotify = nullptr;
+    bool mNotifyAfterHbm = false;
     bool mHbm = false;
 
     std::mutex mLock;

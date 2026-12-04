@@ -24,3 +24,5 @@ allow hal_fingerprint_default sysfs_graphics:lnk_file read;
 allow hal_fingerprint_default vendor_data_file:dir rw_dir_perms;
 type_transition hal_fingerprint_default vendor_data_file:file fingerprint_data_file;
 type_transition hal_fingerprint_default vendor_data_file:dir fingerprint_data_file;
+
+allow hal_fingerprint_default proc_mz_info:file r_file_perms;
