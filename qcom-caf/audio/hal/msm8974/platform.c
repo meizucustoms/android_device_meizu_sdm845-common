@@ -11857,36 +11857,9 @@ int platform_get_spkr_prot_acdb_id(snd_device_t snd_device)
 
 int platform_get_spkr_prot_snd_device(snd_device_t snd_device)
 {
-    if (!audio_extn_spkr_prot_is_enabled())
-        return snd_device;
-
-    switch(snd_device) {
-        case SND_DEVICE_OUT_SPEAKER:
-        case SND_DEVICE_OUT_SPEAKER_REVERSE:
-        case SND_DEVICE_OUT_SPEAKER_WSA:
-             return SND_DEVICE_OUT_SPEAKER_PROTECTED;
-        case SND_DEVICE_OUT_SPEAKER_SAFE:
-             return SND_DEVICE_OUT_SPEAKER_SAFE;
-        case SND_DEVICE_OUT_VOICE_SPEAKER:
-        case SND_DEVICE_OUT_VOICE_SPEAKER_WSA:
-             return SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_2:
-        case SND_DEVICE_OUT_VOICE_SPEAKER_2_WSA:
-             return SND_DEVICE_OUT_VOICE_SPEAKER_2_PROTECTED;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_STEREO:
-             return SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_PROTECTED;
-        case SND_DEVICE_OUT_SPEAKER_VBAT:
-             return SND_DEVICE_OUT_SPEAKER_PROTECTED_VBAT;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_VBAT:
-             return SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED_VBAT;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_2_VBAT:
-             return SND_DEVICE_OUT_VOICE_SPEAKER_2_PROTECTED_VBAT;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT:
-             return SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_PROTECTED_VBAT;
-        default:
-             return snd_device;
-    }
+    return snd_device;
 }
+
 int platform_get_vi_feedback_snd_device(snd_device_t snd_device)
 {
     switch(snd_device) {
