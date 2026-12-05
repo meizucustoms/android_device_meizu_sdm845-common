@@ -45,6 +45,15 @@ namespace vibrator {
 
 #define LED_DEVICE "/sys/class/leds/vibrator/"
 
+/*
+ * The AW8691 driver scales every waveform, the effects too, by the gain
+ * set through setAmplitude() and keeps it until it is written again. Put
+ * it back to full scale once a vibration is over and before the effects,
+ * otherwise e.g. the fade out of the charging vibration (gain 2) silenced
+ * every following click.
+ */
+#define GAIN_DEFAULT "0xff\n"
+
 int Vibrator::write_value(const char *file, const char *value) {
     int fd;
     int ret;
@@ -89,6 +98,8 @@ ndk::ScopedAStatus Vibrator::off() {
     ret = write_value(file, "0");
     if (ret != 0)
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
+
+    write_value(LED_DEVICE "gain", GAIN_DEFAULT);
 
     return ndk::ScopedAStatus::ok();
 }
@@ -149,6 +160,7 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es __unused,
             return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
     }
 
+    write_value(LED_DEVICE "gain", GAIN_DEFAULT);
     ret = write_value(LED_DEVICE "effect", value);
     if (ret != 0)
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
