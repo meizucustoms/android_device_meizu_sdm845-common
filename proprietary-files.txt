@@ -387,6 +387,11 @@ vendor/lib64/vendor.qti.esepowermanager@1.0.so
 vendor/lib/hw/vendor.qti.esepowermanager@1.0-impl.so
 vendor/lib/vendor.qti.esepowermanager@1.0.so
 
+# IFAA
+vendor/bin/hw/vendor.qti.hardware.ifaa@1.0-service
+vendor/etc/init/vendor.qti.hardware.ifaa@1.0-service.rc
+vendor/lib64/lib_ifaa_tac.so
+
 # Fingerprint (Synaptics)
 vendor/etc/fp.cfg
 vendor/firmware/mzfp64.mdt
