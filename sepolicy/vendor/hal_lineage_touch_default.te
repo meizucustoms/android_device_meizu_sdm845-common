@@ -1,1 +1,2 @@
+allow hal_lineage_touch_default sysfs_mz_gesture:dir search;
 allow hal_lineage_touch_default sysfs_mz_gesture:file rw_file_perms;

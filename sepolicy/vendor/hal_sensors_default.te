@@ -12,5 +12,7 @@ userdebug_or_eng(`
 ')
 
 # UDFPS sensor
-allow hal_sensors_default sysfs_mz_gesture:file r_file_perms;
+r_dir_file(hal_sensors_default, sysfs_mz_gesture)
 get_prop(hal_sensors_default, vendor_default_prop)
+
+dontaudit hal_sensors_default { default_prop persist_debug_prop }:file r_file_perms;

@@ -23,3 +23,5 @@ genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display@17/sunnyscreen u:objec
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display@17/dc_dimming u:object_r:sysfs_livedisplay_tuneable:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display@17/lut u:object_r:sysfs_livedisplay_tuneable:s0
 genfscon proc /mz_info                                       u:object_r:proc_mz_info:s0
+# AW8691 haptics (/sys/class/leds/vibrator)
+genfscon sysfs /devices/platform/soc/a90000.i2c/i2c-5/5-0059/leds/vibrator u:object_r:sysfs_leds:s0

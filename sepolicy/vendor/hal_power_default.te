@@ -5,4 +5,5 @@ allow hal_power_default input_device:chr_file rw_file_perms;
 allow hal_power_default device_latency:chr_file rw_file_perms;
 
 # Double tap to wake
+allow hal_power_default sysfs_mz_gesture:dir search;
 allow hal_power_default sysfs_mz_gesture:file rw_file_perms;
