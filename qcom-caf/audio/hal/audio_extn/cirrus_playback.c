@@ -99,8 +99,19 @@ int spkr_prot_deinit() {
     return 0;
 }
 
+static snd_device_t get_vi_snd_device(snd_device_t snd_device) {
+    switch (snd_device) {
+    case SND_DEVICE_OUT_HANDSET:
+    case SND_DEVICE_OUT_VOICE_HANDSET:
+        return SND_DEVICE_IN_CAPTURE_CIRRUS_VI_RECEIVER;
+    default:
+        return SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK;
+    }
+}
+
 int spkr_prot_start_processing(snd_device_t snd_device) {
     struct audio_usecase *uc_info_tx;
+    snd_device_t vi_snd_device = get_vi_snd_device(snd_device);
     struct audio_device *adev = handle.adev_handle;
     int32_t pcm_dev_tx_id = -1, ret = 0;
 
@@ -129,14 +140,14 @@ int spkr_prot_start_processing(snd_device_t snd_device) {
     pthread_mutex_lock(&handle.fb_prot_mutex);
     uc_info_tx->id = USECASE_AUDIO_CIRRUS_SPKR_CALIB_TX;
     uc_info_tx->type = PCM_CAPTURE;
-    uc_info_tx->in_snd_device = SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK;
+    uc_info_tx->in_snd_device = vi_snd_device;
     uc_info_tx->out_snd_device = SND_DEVICE_NONE;
     list_init(&uc_info_tx->device_list);
     handle.pcm_tx = NULL;
 
     list_add_tail(&adev->usecase_list, &uc_info_tx->list);
 
-    fp_enable_snd_device(adev, SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK);
+    fp_enable_snd_device(adev, vi_snd_device);
     fp_enable_audio_route(adev, uc_info_tx);
 
     pcm_dev_tx_id = fp_platform_get_pcm_device_id(uc_info_tx->id, PCM_CAPTURE);
@@ -174,7 +185,7 @@ exit:
         }
 
         fp_disable_audio_route(adev, uc_info_tx);
-        fp_disable_snd_device(adev, SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK);
+        fp_disable_snd_device(adev, vi_snd_device);
         list_remove(&uc_info_tx->list);
         free(uc_info_tx);
     }
@@ -201,7 +212,7 @@ void spkr_prot_stop_processing(snd_device_t snd_device) {
         }
 
         fp_disable_audio_route(adev, uc_info_tx);
-        fp_disable_snd_device(adev, SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK);
+        fp_disable_snd_device(adev, uc_info_tx->in_snd_device);
         list_remove(&uc_info_tx->list);
         free(uc_info_tx);
 

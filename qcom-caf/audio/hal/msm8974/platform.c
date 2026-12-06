@@ -11748,7 +11748,9 @@ bool platform_can_enable_spkr_prot_on_device(snd_device_t snd_device)
 {
     bool ret = false;
 
-    if (snd_device == SND_DEVICE_OUT_SPEAKER ||
+    if (snd_device == SND_DEVICE_OUT_HANDSET ||
+        snd_device == SND_DEVICE_OUT_VOICE_HANDSET ||
+        snd_device == SND_DEVICE_OUT_SPEAKER ||
         snd_device == SND_DEVICE_OUT_SPEAKER_REVERSE ||
         snd_device == SND_DEVICE_OUT_SPEAKER_WSA ||
         snd_device == SND_DEVICE_OUT_SPEAKER_VBAT ||
