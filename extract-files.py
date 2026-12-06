@@ -80,6 +80,10 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libwfdnative.so': blob_fixup()
         .add_needed('libbinder_shim.so')
         .add_needed('libinput_shim.so'),
+    'vendor/bin/hw/vendor.qti.hardware.ifaa@1.0-service': blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
     'vendor/bin/pm-service': blob_fixup()
         .add_needed('libutils-v33.so'),
     'vendor/lib/camera/components/com.inv.node.eis.so': blob_fixup()

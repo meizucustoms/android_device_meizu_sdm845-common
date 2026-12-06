@@ -1,0 +1,13 @@
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.qti.hardware.ifaa@1.0;
+
+/*
+ * vendor.qti.hardware.ifaa@1.0-service writes it with Parcel::writeUint32().
+ */
+enum ErrorCode : uint32_t {
+    OK = 0,
+};
