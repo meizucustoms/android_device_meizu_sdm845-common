@@ -5715,19 +5715,7 @@ int platform_switch_voice_call_enable_device_config(void *platform,
     if (my_data->csd == NULL)
         return ret;
 
-    if ((out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2 ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_VBAT ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2_VBAT) &&
-         audio_extn_spkr_prot_is_enabled()) {
-        if (my_data->is_vbat_speaker || my_data->is_bcl_speaker)
-            acdb_rx_id = acdb_device_table[SND_DEVICE_OUT_SPEAKER_PROTECTED_VBAT];
-        else
-            acdb_rx_id = acdb_device_table[SND_DEVICE_OUT_SPEAKER_PROTECTED];
-    } else
-        acdb_rx_id = platform_get_snd_device_acdb_id(out_snd_device);
+    acdb_rx_id = platform_get_snd_device_acdb_id(out_snd_device);
 
     acdb_tx_id = platform_get_snd_device_acdb_id(in_snd_device);
 
@@ -5773,23 +5761,6 @@ int platform_switch_voice_call_device_post(void *platform,
     if (my_data->acdb_send_voice_cal == NULL) {
         ALOGE("%s: dlsym error for acdb_send_voice_call", __func__);
     } else {
-        if (audio_extn_spkr_prot_is_enabled()) {
-            if (out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER ||
-                out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_WSA)
-                out_snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED;
-            else if (out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO)
-                out_snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_PROTECTED;
-            else if (out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT)
-                out_snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_PROTECTED_VBAT;
-            else if (out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_VBAT)
-                out_snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED_VBAT;
-            else if (out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2 ||
-                out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2_WSA)
-                out_snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2_PROTECTED;
-            else if (out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2_VBAT)
-                out_snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2_PROTECTED_VBAT;
-        }
-
         acdb_rx_id = platform_get_snd_device_acdb_id(out_snd_device);
         acdb_tx_id = platform_get_snd_device_acdb_id(in_snd_device);
 
@@ -5814,19 +5785,7 @@ int platform_switch_voice_call_usecase_route_post(void *platform,
     if (my_data->csd == NULL)
         return ret;
 
-    if ((out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2 ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_VBAT ||
-         out_snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2_VBAT) &&
-         audio_extn_spkr_prot_is_enabled()) {
-        if (my_data->is_vbat_speaker || my_data->is_bcl_speaker)
-            acdb_rx_id = acdb_device_table[SND_DEVICE_OUT_SPEAKER_PROTECTED_VBAT];
-         else
-            acdb_rx_id = acdb_device_table[SND_DEVICE_OUT_SPEAKER_PROTECTED];
-    } else
-        acdb_rx_id = platform_get_snd_device_acdb_id(out_snd_device);
+    acdb_rx_id = platform_get_snd_device_acdb_id(out_snd_device);
 
     acdb_tx_id = platform_get_snd_device_acdb_id(in_snd_device);
 
@@ -11818,41 +11777,7 @@ bool platform_can_enable_spkr_prot_on_device(snd_device_t snd_device)
 
 int platform_get_spkr_prot_acdb_id(snd_device_t snd_device)
 {
-    int acdb_id;
-
-    switch(snd_device) {
-        case SND_DEVICE_OUT_SPEAKER:
-        case SND_DEVICE_OUT_SPEAKER_WSA:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_SPEAKER_PROTECTED);
-             break;
-        case SND_DEVICE_OUT_VOICE_SPEAKER:
-        case SND_DEVICE_OUT_VOICE_SPEAKER_WSA:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED);
-             break;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_2:
-        case SND_DEVICE_OUT_VOICE_SPEAKER_2_WSA:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_VOICE_SPEAKER_2_PROTECTED);
-             break;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_STEREO:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_PROTECTED);
-             break;
-        case SND_DEVICE_OUT_SPEAKER_VBAT:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_SPEAKER_PROTECTED_VBAT);
-             break;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_VBAT:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED_VBAT);
-             break;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_2_VBAT:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_VOICE_SPEAKER_2_PROTECTED_VBAT);
-             break;
-        case SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT:
-             acdb_id = platform_get_snd_device_acdb_id(SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_PROTECTED_VBAT);
-             break;
-        default:
-             acdb_id = -EINVAL;
-             break;
-    }
-    return acdb_id;
+    return platform_get_snd_device_acdb_id(snd_device);
 }
 
 int platform_get_spkr_prot_snd_device(snd_device_t snd_device)
