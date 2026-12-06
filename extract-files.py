@@ -130,6 +130,10 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hidl.base@1.0.so')
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    'vendor/bin/hw/vendor.qti.hardware.ifaa@1.0-service': blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
     'vendor/lib/soundfx/libequalizerMz.so': blob_fixup()
         # Linked but unused
         .remove_needed('libaudioclient.so')
