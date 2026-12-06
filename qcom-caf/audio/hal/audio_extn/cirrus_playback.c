@@ -50,6 +50,7 @@ static fp_audio_extn_get_snd_card_split_t fp_audio_extn_get_snd_card_split;
 struct cirrus_playback_session {
     void *adev_handle;
     pthread_mutex_t fb_prot_mutex;
+    bool soft_ramp_smooth;
     struct pcm *pcm_tx;
 };
 
@@ -132,6 +133,17 @@ int spkr_prot_start_processing(snd_device_t snd_device) {
     if (!uc_info_tx) {
         ALOGE("%s: allocate memory failed", __func__);
         return -ENOMEM;
+    }
+
+    if (adev->mode == AUDIO_MODE_IN_CALL ||
+        adev->mode == AUDIO_MODE_IN_COMMUNICATION) {
+        if (!handle.soft_ramp_smooth) {
+            audio_route_apply_and_update_path(adev->audio_route, "amp-soft-ramp-smooth");
+            handle.soft_ramp_smooth = true;
+        }
+    } else if (handle.soft_ramp_smooth) {
+        audio_route_reset_and_update_path(adev->audio_route, "amp-soft-ramp-smooth");
+        handle.soft_ramp_smooth = false;
     }
 
     audio_route_apply_and_update_path(adev->audio_route,
