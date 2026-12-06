@@ -200,6 +200,9 @@ exit:
         fp_disable_snd_device(adev, vi_snd_device);
         list_remove(&uc_info_tx->list);
         free(uc_info_tx);
+
+        audio_route_reset_and_update_path(adev->audio_route,
+                               fp_platform_get_snd_device_name(snd_device));
     }
 
     pthread_mutex_unlock(&handle.fb_prot_mutex);
@@ -246,17 +249,7 @@ bool spkr_prot_is_enabled() {
 }
 
 int get_spkr_prot_snd_device(snd_device_t snd_device) {
-    switch(snd_device) {
-    case SND_DEVICE_OUT_SPEAKER:
-    case SND_DEVICE_OUT_SPEAKER_REVERSE:
-        return SND_DEVICE_OUT_SPEAKER_PROTECTED;
-    case SND_DEVICE_OUT_SPEAKER_SAFE:
-        return SND_DEVICE_OUT_SPEAKER_SAFE;
-    case SND_DEVICE_OUT_VOICE_SPEAKER:
-        return SND_DEVICE_OUT_VOICE_SPEAKER_PROTECTED;
-    default:
-        return snd_device;
-    }
+    return snd_device;
 }
 
 void spkr_prot_calib_cancel(__unused void *adev) {
