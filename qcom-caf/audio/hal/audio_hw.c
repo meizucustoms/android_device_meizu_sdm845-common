@@ -1238,6 +1238,13 @@ int pcm_ioctl(struct pcm *pcm, int request, ...)
     return ioctl(pcm_fd, request, arg);
 }
 
+static bool is_voice_speaker_device(snd_device_t snd_device)
+{
+    return snd_device == SND_DEVICE_OUT_VOICE_SPEAKER ||
+           snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2 ||
+           snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
+}
+
 int enable_audio_route(struct audio_device *adev,
                        struct audio_usecase *usecase)
 {
@@ -1337,6 +1344,10 @@ int enable_audio_route(struct audio_device *adev,
         audio_extn_set_custom_mtmx_params_v2(adev, usecase, true);
     }
 
+    if (usecase->type == VOICE_CALL && is_voice_speaker_device(usecase->out_snd_device))
+        audio_route_apply_and_update_path(adev->audio_route,
+                                          "voice-echo-reference speaker-stereo");
+
     // we shouldn't truncate mixer_path
     ALOGW_IF(strlcpy(mixer_path, use_case_table[usecase->id], sizeof(mixer_path))
             >= sizeof(mixer_path), "%s: truncation on mixer path", __func__);
@@ -1404,6 +1415,9 @@ int disable_audio_route(struct audio_device *adev,
     platform_add_backend_name(mixer_path, snd_device, usecase);
     ALOGD("%s: reset and update mixer path: %s", __func__, mixer_path);
     audio_route_reset_and_update_path(adev->audio_route, mixer_path);
+    if (usecase->type == VOICE_CALL && is_voice_speaker_device(usecase->out_snd_device))
+        audio_route_reset_and_update_path(adev->audio_route,
+                                          "voice-echo-reference speaker-stereo");
     if (usecase->type == PCM_CAPTURE) {
         struct stream_in *in = usecase->stream.in;
         if (in && in->ec_opened) {
