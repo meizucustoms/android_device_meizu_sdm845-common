@@ -31,7 +31,8 @@ namespace {
 
 constexpr const char* kLutPath = MZ_DSI_DISPLAY "lut";
 constexpr const char* kDefaultModeProp = "persist.vendor.display.lut_mode";
-constexpr int32_t kStandardMode = 1;
+// Dynamic until the user picks another mode
+constexpr int32_t kDefaultMode = 0;
 
 // Mode id is the panel LUT index, names match the LineageParts translations
 const std::array<DisplayMode, 4> kModes = {{
@@ -46,8 +47,8 @@ bool isValid(int32_t id) {
 }
 
 int32_t getDefaultId() {
-    int32_t id = GetIntProperty(kDefaultModeProp, kStandardMode);
-    return isValid(id) ? id : kStandardMode;
+    int32_t id = GetIntProperty(kDefaultModeProp, kDefaultMode);
+    return isValid(id) ? id : kDefaultMode;
 }
 
 bool applyMode(int32_t id) {
