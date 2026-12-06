@@ -266,6 +266,7 @@ $(call soong_config_set,livedisplay_sdm,enable_dm,false)
 # Media
 PRODUCT_PACKAGES += \
     libc2dcolorconvert \
+    libOmxCore \
     libOmxVdec \
     libOmxVenc \
     libstagefrighthw
