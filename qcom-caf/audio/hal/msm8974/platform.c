@@ -2068,8 +2068,6 @@ void platform_set_echo_reference(struct audio_device *adev, bool enable,
 {
     struct platform_data *my_data = (struct platform_data *)adev->platform;
     char ec_ref_mixer_path[MIXER_PATH_MAX_LENGTH] = "echo-reference";
-    struct audio_usecase *uc = NULL;
-    struct listnode *node;
 
     audio_extn_sound_trigger_update_ec_ref_status(enable);
 
@@ -2080,16 +2078,6 @@ void platform_set_echo_reference(struct audio_device *adev, bool enable,
     }
 
     if (enable) {
-        if (!voice_extn_is_compress_voip_supported()) {
-            if (adev->mode == AUDIO_MODE_IN_COMMUNICATION) {
-                strlcat(ec_ref_mixer_path, "-voip", MIXER_PATH_MAX_LENGTH);
-                list_for_each(node, &adev->usecase_list) {
-                    uc =  node_to_item(node, struct audio_usecase, list);
-                    if (uc->id == USECASE_AUDIO_RECORD_VOIP_LOW_LATENCY)
-                        strlcat(ec_ref_mixer_path, "-low-latency", MIXER_PATH_MAX_LENGTH);
-                }
-            }
-        }
         strlcpy(my_data->ec_ref_mixer_path, ec_ref_mixer_path,
                     MIXER_PATH_MAX_LENGTH);
         /*
@@ -2110,6 +2098,9 @@ void platform_set_echo_reference(struct audio_device *adev, bool enable,
                     MIXER_PATH_MAX_LENGTH);
         else if (compare_device_type(out_devices, AUDIO_DEVICE_OUT_EARPIECE))
             strlcat(ec_ref_mixer_path, " handset",
+                    MIXER_PATH_MAX_LENGTH);
+        else if (compare_device_type(out_devices, AUDIO_DEVICE_OUT_SPEAKER))
+            strlcat(ec_ref_mixer_path, " speaker-stereo",
                     MIXER_PATH_MAX_LENGTH);
         else if (compare_device_type(out_devices, AUDIO_DEVICE_OUT_WIRED_HEADPHONE) ||
                  compare_device_type(out_devices, AUDIO_DEVICE_OUT_WIRED_HEADSET))
