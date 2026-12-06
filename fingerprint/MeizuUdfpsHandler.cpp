@@ -11,6 +11,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 
+#include <atomic>
 #include <condition_variable>
 #include <deque>
 #include <dlfcn.h>
@@ -35,7 +36,11 @@ constexpr const char* kQosPath = "/sys/devices/platform/soc/soc:steller/qos_set"
 /* Index of stellerNotify in the table returned by getExtensions() */
 constexpr int kStellerNotifyIndex = 10;
 
-/* Let HBM reach the panel (next DDIC frame) before the sensor starts capturing */
+/*
+ * Let HBM reach the panel (next DDIC frame) before the sensor starts capturing.
+ * Not much longer: the Synaptics module only waits about 120 ms after the
+ * finger down for NOTIFY_HBM_ON and captures without it otherwise.
+ */
 constexpr useconds_t kHbmSettleUs = 40 * 1000;
 
 /*
@@ -128,14 +133,30 @@ class MeizuUdfpsHandler : public UdfpsHandler {
          * authenticating; enrollment relies on the caller lighting the
          * spot, so switch HBM on for every touch.
          */
-        if (mNotifyAfterHbm) {
-            queue(Action::HBM_ON);
+        /*
+         * Only tell the module about the finger once HBM is up: Goodix
+         * captures right away, and the Synaptics module only waits ~120 ms
+         * for NOTIFY_HBM_ON, less than SystemUI takes to show the pressed
+         * layer that the kernel enters HBM with while enrolling or when the
+         * display has to leave doze first (~200 ms).
+         */
+        queue(Action::HBM_WAIT);
+        if (mNotifyAfterHbm || mEnrolling) {
+            queue(Action::SETTLE);
             queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
+            if (!mNotifyAfterHbm) {
+                queue(Action::NOTIFY, NOTIFY_HBM_ON);
+            }
         } else {
             queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
             queue(Action::HBM_ON);
         }
     }
+
+    /* Enrollment gets the finger only once HBM is up, see onFingerDown() */
+    void onEnroll() { mEnrolling = true; }
+
+    void onAuthenticate() { mEnrolling = false; }
 
     void onFingerUp() {
         queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
@@ -153,7 +174,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     void cancel() { queue(Action::HBM_OFF); }
 
   private:
-    enum class Action { NOTIFY, HBM_ON, HBM_OFF, QUIT };
+    enum class Action { NOTIFY, HBM_ON, HBM_WAIT, SETTLE, HBM_OFF, QUIT };
     struct Work {
         Action action;
         uint32_t status;
@@ -209,14 +230,16 @@ class MeizuUdfpsHandler : public UdfpsHandler {
                 case Action::NOTIFY:
                     notify(work.status, work.value);
                     break;
-                case Action::HBM_ON:
-                    if (!mHbm && waitForKernelHbm()) {
-                        mHbm = true;
-                        LOG(INFO) << "HBM on (dim layer)";
-                    } else {
-                        setHbm(true);
-                    }
+                case Action::HBM_WAIT:
+                    waitForHbm();
+                    break;
+                case Action::SETTLE:
                     usleep(kHbmSettleUs);
+                    break;
+                case Action::HBM_ON:
+                    waitForHbm();
+                    usleep(kHbmSettleUs);
+                    /* the module drops HBM again if told before the finger */
                     notify(NOTIFY_HBM_ON, 0);
                     break;
                 case Action::HBM_OFF:
@@ -236,6 +259,15 @@ class MeizuUdfpsHandler : public UdfpsHandler {
         int ret = mStellerNotify(mDevice, status, value, eventCallback, this);
         if (ret) {
             LOG(ERROR) << "stellerNotify(" << status << ", " << value << ") failed: " << ret;
+        }
+    }
+
+    void waitForHbm() {
+        if (!mHbm && waitForKernelHbm()) {
+            mHbm = true;
+            LOG(INFO) << "HBM on (dim layer)";
+        } else {
+            setHbm(true);
         }
     }
 
@@ -267,6 +299,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     fingerprint_device_t* mDevice = nullptr;
     StellerNotifyFn mStellerNotify = nullptr;
     bool mNotifyAfterHbm = false;
+    std::atomic<bool> mEnrolling = false;
     bool mHbm = false;
 
     std::mutex mLock;

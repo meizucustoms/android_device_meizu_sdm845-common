@@ -17,6 +17,9 @@ class UdfpsHandler {
     virtual void onFingerDown(uint32_t x, uint32_t y, float minor, float major) {};
     virtual void onFingerUp() {};
 
+    virtual void onEnroll() {};
+    virtual void onAuthenticate() {};
+
     virtual void onAcquired(int32_t result, int32_t vendorCode) {};
     virtual void onAuthenticationSucceeded() {};
     virtual void onAuthenticationFailed() {};
