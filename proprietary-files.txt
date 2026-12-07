@@ -24,7 +24,6 @@ vendor/etc/acdbdata/QRD/QRD_Headset_cal.acdb
 vendor/etc/acdbdata/QRD/QRD_Speaker_cal.acdb
 vendor/etc/acdbdata/QRD/QRD_workspaceFile.qwsp
 vendor/etc/acdbdata/adsp_avs_config.acdb
-vendor/lib/libacdbloader.so
 vendor/lib64/libacdbloader.so
 
 ## ADSP - from SHIFT6MQ.SOS.3.3.G.20210726-RELEASE
@@ -46,15 +45,6 @@ vendor/lib/rfsa/adsp/libhvxMathVIO.so
 vendor/lib/rfsa/adsp/libsns_low_lat_stream_skel.so
 
 # Audio
-vendor/lib/libacdb-fts.so
-vendor/lib/libacdbrtac.so
-vendor/lib/libadiertac.so
-vendor/lib/libadm.so
-vendor/lib/libaudcal.so
-vendor/lib/libaudio_log_utils.so
-vendor/lib/libaudioalsa.so
-vendor/lib/libaudioparsers.so
-vendor/lib/libqtigef.so
 vendor/lib64/libacdb-fts.so
 vendor/lib64/libacdbrtac.so
 vendor/lib64/libadiertac.so
@@ -73,14 +63,14 @@ vendor/firmware/cs35l41-dsp1-spk-prot-right.wmfw
 # Audio FX modules
 system/etc/permissions/audiosphere.xml
 system/framework/audiosphere.jar
-system/lib/soundfx/libbassboostMz.so:vendor/lib/soundfx/libbassboostMz.so
-system/lib/soundfx/libequalizerMz.so:vendor/lib/soundfx/libequalizerMz.so
-system/lib/soundfx/liblivemusicMz.so:vendor/lib/soundfx/liblivemusicMz.so
-system/lib/soundfx/libvirtualizerMz.so:vendor/lib/soundfx/libvirtualizerMz.so
-vendor/lib/soundfx/libasphere.so
-vendor/lib/soundfx/libshoebox.so
 vendor/lib64/soundfx/libasphere.so
 vendor/lib64/soundfx/libshoebox.so
+
+## Audio FX modules - from meizu/meizu_21Pro_CN/meizu21Pro:15/AQ3A.241229.001/1740478319:user/release-keys
+vendor/lib64/soundfx/libbassboostMz.so|18075c4626a58347c55f0fd70c17744f4c2b058c
+vendor/lib64/soundfx/libequalizerMz.so|cdc4ccdfc063aa69146f6ae94367e091a1a1b6d9
+vendor/lib64/soundfx/liblivemusicMz.so|c88c59fc799e2b324daa1d9943d7dc7c1862e3c5
+vendor/lib64/soundfx/libvirtualizerMz.so|3a313dd9570c01543e68899681668d2a528ad658
 
 ## Bluetooth - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|3cb9cb71179cf088919965d022c36f921879ab23

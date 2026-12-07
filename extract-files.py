@@ -132,12 +132,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so')
         .add_needed('libui_shim.so')
         .remove_needed('libandroid.so'),
-    'vendor/lib/soundfx/libequalizerMz.so': blob_fixup()
-        # Linked but unused
-        .remove_needed('libaudioclient.so')
-        .remove_needed('libmedia.so'),
-    'vendor/lib/soundfx/liblivemusicMz.so': blob_fixup()
-        .add_needed('liblog.so'),
     'vendor/lib64/hw/fingerprint.goodix.sdm845.so': blob_fixup()
         # Linked but unused
         .remove_needed('libbacktrace.so')
