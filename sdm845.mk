@@ -78,26 +78,29 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
 # Audio
 PRODUCT_PACKAGES += \
-    android.hardware.audio@6.0-impl \
-    android.hardware.audio.effect@6.0-impl \
-    android.hardware.audio.service \
-    android.hardware.bluetooth.audio-impl \
-    android.hardware.soundtrigger@2.2-impl \
-    audio.bluetooth.default \
-    audio.primary.meizu \
-    audio.r_submix.default \
-    audio.usbv2.default \
-    libcirrusspkrprot_meizu \
-    libhdmiedid_meizu \
-    libhfp_meizu \
-    libqcompostprocbundle_meizu \
-    libqcomvisualizer_meizu \
-    libqcomvoiceprocessing_meizu \
-    libsndmonitor_meizu \
+    android.hardware.audio@6.0-impl:64 \
+    android.hardware.audio.effect@6.0-impl:64 \
+    android.hardware.audio.service:64 \
+    android.hardware.bluetooth.audio-impl:64 \
+    android.hardware.soundtrigger@2.2-impl:64 \
+    audio.bluetooth.default:64 \
+    audio.primary.meizu:64 \
+    audio.r_submix.default:64 \
+    audio.usbv2.default:64 \
+    liba2dpoffload_meizu:64 \
+    libcirrusspkrprot_meizu:64 \
+    libhdmiedid_meizu:64 \
+    libhfp_meizu:64 \
+    libqcompostprocbundle_meizu:64 \
+    libqcomvisualizer_meizu:64 \
+    libqcomvoiceprocessing_meizu:64 \
+    libsndmonitor_meizu:64 \
     libtinycompress \
-    libvolumelistener_meizu \
-    sound_trigger.primary.sdm845 \
+    libvolumelistener_meizu:64 \
+    sound_trigger.primary.sdm845:64 \
     tinymix
+
+$(call soong_config_set,android_hardware_audio,run_64bit,true)
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \

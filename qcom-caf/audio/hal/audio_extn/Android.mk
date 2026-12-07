@@ -442,6 +442,7 @@ LOCAL_SRC_FILES:= \
 LOCAL_CFLAGS += \
     -Wall \
     -Werror \
+    -Wno-enum-compare \
     -Wno-unused-function \
     -Wno-unused-variable
 
