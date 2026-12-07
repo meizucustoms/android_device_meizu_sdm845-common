@@ -1453,6 +1453,50 @@ int disable_audio_route(struct audio_device *adev,
     return 0;
 }
 
+#define HPH_LOW_GAIN_IMPEDANCE 64
+
+static bool is_hph_gain_device(const char *device_name)
+{
+    return strstr(device_name, "headphones") != NULL &&
+           strstr(device_name, "usb-headphones") == NULL;
+}
+
+static void update_hph_impedance(struct audio_device *adev)
+{
+    struct mixer_ctl *ctl = mixer_get_ctl_by_name(adev->mixer, "HPHR Impedance");
+
+    if (ctl == NULL) {
+        ALOGE("%s: no HPHR Impedance control", __func__);
+        adev->hph_impedance = -1;
+        return;
+    }
+
+    adev->hph_impedance = mixer_ctl_get_value(ctl, 0);
+    ALOGI("%s: headphone impedance %d", __func__, adev->hph_impedance);
+}
+
+static void enable_hph_gain(struct audio_device *adev, const char *device_name)
+{
+    if (!is_hph_gain_device(device_name) || adev->hph_gain_ref_cnt++ > 0)
+        return;
+
+    adev->hph_gain_path = adev->hph_impedance < HPH_LOW_GAIN_IMPEDANCE ?
+            "headphones-low-gain" : "headphones-high-gain";
+    ALOGD("%s: %s for impedance %d", __func__, adev->hph_gain_path,
+          adev->hph_impedance);
+    audio_route_apply_and_update_path(adev->audio_route, adev->hph_gain_path);
+}
+
+static void disable_hph_gain(struct audio_device *adev, const char *device_name)
+{
+    if (!is_hph_gain_device(device_name) || adev->hph_gain_ref_cnt <= 0 ||
+        --adev->hph_gain_ref_cnt > 0)
+        return;
+
+    audio_route_reset_and_update_path(adev->audio_route, adev->hph_gain_path);
+    adev->hph_gain_path = NULL;
+}
+
 int enable_snd_device(struct audio_device *adev,
                       snd_device_t snd_device)
 {
@@ -1569,6 +1613,7 @@ int enable_snd_device(struct audio_device *adev,
         }
         audio_extn_dev_arbi_acquire(snd_device);
         audio_route_apply_and_update_path(adev->audio_route, device_name);
+        enable_hph_gain(adev, device_name);
         amplifier_set_feedback(adev, snd_device, true);
 
         if (SND_DEVICE_OUT_HEADPHONES == snd_device &&
@@ -1642,6 +1687,7 @@ int disable_snd_device(struct audio_device *adev,
             platform_set_speaker_gain_in_combo(adev, snd_device, false);
         } else {
             audio_route_reset_and_update_path(adev->audio_route, device_name);
+            disable_hph_gain(adev, device_name);
         }
 
         if (snd_device == SND_DEVICE_OUT_BT_A2DP) {
@@ -9037,6 +9083,10 @@ static int adev_set_parameters(struct audio_hw_device *dev, const char *kvpairs)
                 adev->allow_afe_proxy_usage = false;
             }
         }
+
+        if (audio_is_output_device(val) &&
+            (val & (AUDIO_DEVICE_OUT_WIRED_HEADSET | AUDIO_DEVICE_OUT_WIRED_HEADPHONE)))
+            update_hph_impedance(adev);
     }
 
     ret = str_parms_get_str(parms, AUDIO_PARAMETER_DEVICE_DISCONNECT, value, sizeof(value));
