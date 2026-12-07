@@ -104,6 +104,7 @@ static snd_device_t get_vi_snd_device(snd_device_t snd_device) {
     switch (snd_device) {
     case SND_DEVICE_OUT_HANDSET:
     case SND_DEVICE_OUT_VOICE_HANDSET:
+    case SND_DEVICE_OUT_VOICE_COMM_HANDSET:
         return SND_DEVICE_IN_CAPTURE_CIRRUS_VI_RECEIVER;
     default:
         return SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK;

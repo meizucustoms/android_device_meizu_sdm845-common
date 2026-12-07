@@ -655,6 +655,9 @@ static const char * const device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_HAPTICS] = "haptics",
     [SND_DEVICE_OUT_ICC] = "bus-speaker",
     [SND_DEVICE_OUT_SYNTH_SPKR] = "bus-speaker",
+    [SND_DEVICE_OUT_VOICE_COMM_HANDSET] = "voice-comm-handset",
+    [SND_DEVICE_OUT_VOICE_COMM_SPEAKER] = "voice-comm-speaker",
+    [SND_DEVICE_OUT_VOICE_COMM_HEADPHONES] = "voice-comm-headphones",
 
     /* Capture sound devices */
     [SND_DEVICE_IN_HANDSET_MIC] = "handset-mic",
@@ -958,6 +961,9 @@ static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_HAPTICS] = 200,
     [SND_DEVICE_OUT_ICC] = 16,
     [SND_DEVICE_OUT_SYNTH_SPKR] = 134,
+    [SND_DEVICE_OUT_VOICE_COMM_HANDSET] = 206,
+    [SND_DEVICE_OUT_VOICE_COMM_SPEAKER] = 207,
+    [SND_DEVICE_OUT_VOICE_COMM_HEADPHONES] = 204,
     [SND_DEVICE_IN_HANDSET_MIC] = 4,
     [SND_DEVICE_IN_HANDSET_MIC_SB] = 163,
     [SND_DEVICE_IN_HANDSET_MIC_NN] = 183,
@@ -1371,6 +1377,9 @@ static struct name_to_index snd_device_name_index[SND_DEVICE_MAX] = {
     {TO_NAME_INDEX(SND_DEVICE_IN_ICC)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_ICC)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_SYNTH_SPKR)},
+    {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_COMM_HANDSET)},
+    {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_COMM_SPEAKER)},
+    {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_COMM_HEADPHONES)},
     {TO_NAME_INDEX(SND_DEVICE_IN_SYNTH_MIC)},
 };
 
@@ -2686,6 +2695,9 @@ static void set_platform_defaults(struct platform_data * my_data)
     hw_interface_table[SND_DEVICE_IN_ICC] = strdup("TERT_TDM_TX_0");
     hw_interface_table[SND_DEVICE_OUT_ICC] = strdup("TERT_TDM_RX_0");
     hw_interface_table[SND_DEVICE_OUT_SYNTH_SPKR] = strdup("TERT_TDM_RX_0");
+    hw_interface_table[SND_DEVICE_OUT_VOICE_COMM_HANDSET] = strdup("SLIMBUS_0_RX");
+    hw_interface_table[SND_DEVICE_OUT_VOICE_COMM_SPEAKER] = strdup("SLIMBUS_0_RX");
+    hw_interface_table[SND_DEVICE_OUT_VOICE_COMM_HEADPHONES] = strdup("SLIMBUS_6_RX");
     hw_interface_table[SND_DEVICE_IN_SYNTH_MIC] = strdup("TERT_TDM_TX_0");
     hw_interface_table[SND_DEVICE_IN_ECHO_REFERENCE] = strdup("SEC_TDM_TX_0");
     hw_interface_table[SND_DEVICE_IN_CAPTURE_CIRRUS_VI_FEEDBACK] = strdup("QUAT_MI2S_TX");
@@ -6404,6 +6416,18 @@ int platform_get_ext_disp_type_v2(void *platform, int controller, int stream)
     return disp_type;
 }
 
+static bool is_voice_comm_output(struct audio_device *adev)
+{
+    struct audio_usecase *uc = get_usecase_from_list(adev, USECASE_AUDIO_RECORD_VOIP);
+
+    if (adev->mode != AUDIO_MODE_IN_COMMUNICATION || uc == NULL ||
+        uc->stream.in == NULL ||
+        uc->stream.in->source != AUDIO_SOURCE_VOICE_COMMUNICATION)
+        return false;
+
+    return get_usecase_from_list(adev, USECASE_AUDIO_PLAYBACK_LOW_LATENCY) != NULL;
+}
+
 snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *out,
                                             usecase_type_t uc_type)
 {
@@ -6754,6 +6778,20 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
         if (snd_device != SND_DEVICE_NONE) {
             goto exit;
         }
+    }
+
+    if (is_voice_comm_output(adev)) {
+        if (compare_device_type(&devices, AUDIO_DEVICE_OUT_WIRED_HEADPHONE) ||
+            compare_device_type(&devices, AUDIO_DEVICE_OUT_WIRED_HEADSET) ||
+            compare_device_type(&devices, AUDIO_DEVICE_OUT_LINE))
+            snd_device = SND_DEVICE_OUT_VOICE_COMM_HEADPHONES;
+        else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_SPEAKER))
+            snd_device = SND_DEVICE_OUT_VOICE_COMM_SPEAKER;
+        else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_EARPIECE))
+            snd_device = SND_DEVICE_OUT_VOICE_COMM_HANDSET;
+
+        if (snd_device != SND_DEVICE_NONE)
+            goto exit;
     }
 
     if (compare_device_type(&devices, AUDIO_DEVICE_OUT_WIRED_HEADPHONE) ||
@@ -11750,7 +11788,9 @@ bool platform_can_enable_spkr_prot_on_device(snd_device_t snd_device)
 
     if (snd_device == SND_DEVICE_OUT_HANDSET ||
         snd_device == SND_DEVICE_OUT_VOICE_HANDSET ||
+        snd_device == SND_DEVICE_OUT_VOICE_COMM_HANDSET ||
         snd_device == SND_DEVICE_OUT_SPEAKER ||
+        snd_device == SND_DEVICE_OUT_VOICE_COMM_SPEAKER ||
         snd_device == SND_DEVICE_OUT_SPEAKER_REVERSE ||
         snd_device == SND_DEVICE_OUT_SPEAKER_WSA ||
         snd_device == SND_DEVICE_OUT_SPEAKER_VBAT ||
