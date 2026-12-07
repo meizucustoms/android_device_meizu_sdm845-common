@@ -87,6 +87,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbase_shim.so'),
     'vendor/bin/pm-service': blob_fixup()
         .add_needed('libutils-v33.so'),
+    'vendor/bin/cnss-daemon': blob_fixup()
+        .sig_replace('E1 0B 1D 32 E2 07 1F 32', 'A1 09 80 52 E2 07 1F 32'),
     (
         'vendor/lib/libarcsoft_aiscenedetection.so',
         'vendor/lib/libarcsoft_dualcam_refocus.so',
