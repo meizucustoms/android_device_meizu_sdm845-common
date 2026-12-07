@@ -50,4 +50,5 @@ persist.sensor.sardisable  u:object_r:sensors_prop:s0
 
 # Thermal
 persist.sys.thermal.       u:object_r:thermal_engine_prop:s0
+persist.thermal.config     u:object_r:thermal_engine_prop:s0
 sys.thermal.               u:object_r:thermal_engine_prop:s0
