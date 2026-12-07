@@ -80,6 +80,8 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libwfdnative.so': blob_fixup()
         .add_needed('libbinder_shim.so')
         .add_needed('libinput_shim.so'),
+    'vendor/bin/cnss-daemon': blob_fixup()
+        .sig_replace('E1 0B 1D 32 E2 07 1F 32', 'A1 09 80 52 E2 07 1F 32'),
     'vendor/bin/hw/vendor.qti.hardware.ifaa@1.0-service': blob_fixup()
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
