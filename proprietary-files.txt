@@ -934,7 +934,7 @@ vendor/lib64/libwvhidl.so|d75b7bc18f690827f94aaa8ee9c6e9a519cb5bc7|dc91b2f715acd
 vendor/lib64/mediadrm/libwvdrmengine.so|78115cd8fed3fdc0d2681df3c28cb1970de9a3c1|a9f0c0cab85170833e812ca24a9803b76058c485
 
 # WiFi
-vendor/bin/cnss-daemon
+vendor/bin/cnss-daemon|db5dc9a632534da4c05120f5475892658c051d96|31bb2b286bb2a91831acfb01202538440b4256fe
 
 ## WiFi Display (system) - from OnePlus/OnePlus9Pro_EEA/OnePlus9Pro:14/UKQ1.230924.001/R.1b54031-8e6e-42a35:user/release-keys
 system/framework/WfdCommon.jar;BOOT_JAR|a661c494d064b79a3f71579592411fada1ea232f
