@@ -140,16 +140,23 @@ class MeizuUdfpsHandler : public UdfpsHandler {
          * layer that the kernel enters HBM with while enrolling or when the
          * display has to leave doze first (~200 ms).
          */
-        queue(Action::HBM_WAIT);
+        /*
+         * Tag the work with this touch, so it is dropped if the finger is
+         * lifted before it runs: lighting HBM and reporting a finger after
+         * that makes the sensor capture an empty spot (GF_ERROR_TOO_FAST).
+         */
+        const uint32_t touch = ++mTouch;
+        mFingerDown = true;
+        queue(Action::HBM_WAIT, 0, 0, touch);
         if (mNotifyAfterHbm || mEnrolling) {
-            queue(Action::SETTLE);
-            queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
+            queue(Action::SETTLE, 0, 0, touch);
+            queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED, 0, touch);
             if (!mNotifyAfterHbm) {
-                queue(Action::NOTIFY, NOTIFY_HBM_ON);
+                queue(Action::NOTIFY, NOTIFY_HBM_ON, 0, touch);
             }
         } else {
-            queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED);
-            queue(Action::HBM_ON);
+            queue(Action::NOTIFY, NOTIFY_FINGER_DETECTED, 0, touch);
+            queue(Action::HBM_ON, 0, 0, touch);
         }
     }
 
@@ -159,6 +166,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     void onAuthenticate() { mEnrolling = false; }
 
     void onFingerUp() {
+        mFingerDown = false;
         queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
         queue(Action::HBM_OFF);
     }
@@ -179,6 +187,7 @@ class MeizuUdfpsHandler : public UdfpsHandler {
         Action action;
         uint32_t status;
         uint32_t value;
+        uint32_t touch;  // finger down this work belongs to, 0 for none
     };
 
     static int eventCallback(SynaEvent* event, void* cookie) {
@@ -208,10 +217,10 @@ class MeizuUdfpsHandler : public UdfpsHandler {
         return 0;
     }
 
-    void queue(Action action, uint32_t status = 0, uint32_t value = 0) {
+    void queue(Action action, uint32_t status = 0, uint32_t value = 0, uint32_t touch = 0) {
         {
             std::lock_guard<std::mutex> lock(mLock);
-            mQueue.push_back({action, status, value});
+            mQueue.push_back({action, status, value, touch});
         }
         mCond.notify_one();
     }
@@ -226,18 +235,25 @@ class MeizuUdfpsHandler : public UdfpsHandler {
                 mQueue.pop_front();
             }
 
+            if (work.touch && !isCurrentTouch(work.touch)) {
+                continue;
+            }
+
             switch (work.action) {
                 case Action::NOTIFY:
                     notify(work.status, work.value);
                     break;
                 case Action::HBM_WAIT:
-                    waitForHbm();
+                    waitForHbm(work.touch);
                     break;
                 case Action::SETTLE:
                     usleep(kHbmSettleUs);
                     break;
                 case Action::HBM_ON:
-                    waitForHbm();
+                    waitForHbm(work.touch);
+                    if (work.touch && !isCurrentTouch(work.touch)) {
+                        break;
+                    }
                     usleep(kHbmSettleUs);
                     /* the module drops HBM again if told before the finger */
                     notify(NOTIFY_HBM_ON, 0);
@@ -262,20 +278,30 @@ class MeizuUdfpsHandler : public UdfpsHandler {
         }
     }
 
-    void waitForHbm() {
-        if (!mHbm && waitForKernelHbm()) {
+    bool isCurrentTouch(uint32_t touch) { return mFingerDown && mTouch == touch; }
+
+    void waitForHbm(uint32_t touch) {
+        if (mHbm) {
+            return;
+        }
+        if (waitForKernelHbm(touch)) {
             mHbm = true;
             LOG(INFO) << "HBM on (dim layer)";
-        } else {
+        } else if (!touch || isCurrentTouch(touch)) {
             setHbm(true);
+        } else {
+            LOG(INFO) << "Finger lifted before HBM, skipping";
         }
     }
 
-    bool waitForKernelHbm() {
+    bool waitForKernelHbm(uint32_t touch) {
         for (useconds_t waited = 0; waited < kKernelHbmTimeoutUs; waited += kKernelHbmPollUs) {
             std::string state;
             if (android::base::ReadFileToString(kHbmPath, &state) && state[0] == '1') {
                 return true;
+            }
+            if (touch && !isCurrentTouch(touch)) {
+                return false;
             }
             usleep(kKernelHbmPollUs);
         }
@@ -300,6 +326,8 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     StellerNotifyFn mStellerNotify = nullptr;
     bool mNotifyAfterHbm = false;
     std::atomic<bool> mEnrolling = false;
+    std::atomic<bool> mFingerDown = false;
+    std::atomic<uint32_t> mTouch = 0;
     bool mHbm = false;
 
     std::mutex mLock;
