@@ -90,7 +90,7 @@ vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so|1671815a79dab0fde9248d0851
 system/etc/vstab_db_0_1080p_video_30fps.config:vendor/etc/vstab_db_0_1080p_video_30fps.config
 system/etc/vstab_db_0_4k_video_30fps.config:vendor/etc/vstab_db_0_4k_video_30fps.config
 system/etc/vstab_db_0_720p_video_30fps.config:vendor/etc/vstab_db_0_720p_video_30fps.config
-vendor/etc/camera/camxoverridesettings.txt
+vendor/etc/camera/camxoverridesettings.txt|be7e83ca398a13ce11976405fd230189ce2f5901|fb22939f44b7739387741757016626850c25b059
 vendor/lib/camera/com.qti.eeprom.truly_cmb433.so
 vendor/lib/camera/com.qti.sensor.imx318.so
 vendor/lib/camera/com.qti.sensor.imx334.so
@@ -110,14 +110,14 @@ vendor/lib/camera/com.qti.sensor.ov7251.so
 vendor/lib/camera/com.qti.sensor.ov8856.so
 vendor/lib/camera/com.qti.sensor.s5k2l7.so
 vendor/lib/camera/com.qti.sensor.s5k3t1sp.so
-vendor/lib/camera/com.qti.sensormodule.ofilm_s5k3t1sp.bin
-vendor/lib/camera/com.qti.sensormodule.primax_imx350.bin
-vendor/lib/camera/com.qti.sensormodule.primax_imx380.bin
+vendor/lib/camera/com.qti.sensormodule.ofilm_s5k3t1sp.bin|6ff9b1a3d4a81dc998014dcc29e1b267ba05348c|aa579c192a03e968d6de1c3b4f7373e12efd4649
+vendor/lib/camera/com.qti.sensormodule.primax_imx350.bin|49c3ad2f047b4282cf924ba7d8a6144afa6254af|8829b89e72592d816f3169c71fc415f2e5a1df46
+vendor/lib/camera/com.qti.sensormodule.primax_imx380.bin|d561e3ffd2feb4fb0a1ce8e428af4212c05fb17f|8a8bbda5d88aff4e0e674b934ef02699e6dc44c3
 vendor/lib/camera/com.qti.tuned.ofilm_imx350.bin
 vendor/lib/camera/com.qti.tuned.ofilm_imx380.bin
 vendor/lib/camera/com.qti.tuned.ofilm_s5k3t1sp.bin
 vendor/lib/camera/com.qti.tuned.primax_imx350.bin
-vendor/lib/camera/com.qti.tuned.primax_imx380.bin
+vendor/lib/camera/com.qti.tuned.primax_imx380.bin|2865de88af96a1e152db3c224ff55e56e0cd7d32|bcbb83d7b2795855f3e7c04a5b355af02bb3ad00
 vendor/lib/camera/com.qti.tuned.primax_s5k3t1sp.bin
 vendor/lib/camera/components/com.arcsoft.node.beauty.so
 vendor/lib/camera/components/com.arcsoft.node.capturebokeh.so
@@ -160,7 +160,7 @@ vendor/lib/camera/fdconfigvideo.bin
 vendor/lib/camera/fdconfigvideolite.bin
 vendor/lib/camera/sensors.hal.tof.so
 vendor/lib/hw/camera.qcom.so|6592784a2b842a5b580e056ec9c504f4e078af5b|6981c597440256a226d4947532686f42b3ac3cdb
-vendor/lib/hw/com.qti.chi.override.so
+vendor/lib/hw/com.qti.chi.override.so|2bb7365ed3cbb0f172f81cc7b4a5a2dc750c95f6|373c4adb83b6ceb5d74693a53a7e7932c7722126
 vendor/lib/libSensorManagerHAL.so
 vendor/lib/libarcsoft_aiscenedetection.so|217070b8d3517ee57f97de4e94cb3cb449815712|6880c66b85d50262b246610d5c89ee1bd0eae453
 vendor/lib/libarcsoft_beautyshot.so
