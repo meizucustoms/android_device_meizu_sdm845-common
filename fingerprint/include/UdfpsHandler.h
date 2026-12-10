@@ -31,6 +31,9 @@ class UdfpsHandler {
 
     /* Called for every message of the fingerprint HAL, returns true to drop it. */
     virtual bool onNotify(const fingerprint_msg_t* msg) { return false; };
+
+    /* Returns true if the handler finished the enrollment already, see post_enroll(). */
+    virtual bool onRevokeChallenge() { return false; };
 };
 
 struct UdfpsHandlerFactory {
