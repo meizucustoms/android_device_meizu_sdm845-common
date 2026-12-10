@@ -10,6 +10,8 @@
 #include <aidl/android/hardware/biometrics/fingerprint/BnSession.h>
 #include <aidl/android/hardware/biometrics/fingerprint/ISessionCallback.h>
 #include <android/log.h>
+#include <atomic>
+#include <mutex>
 #include <hardware/hardware.h>
 #include <log/log.h>
 #include "fingerprint.h"
@@ -69,12 +71,30 @@ class Session : public BnSession {
     fingerprint_device_t* mDevice;
     LockoutTracker mLockoutTracker;
     bool mClosed = false;
+    bool mIsGoodix = false;
+    std::atomic<bool> mDropCancelError = false;
+    std::atomic<bool> mPostEnrollPending = false;
+    std::atomic<bool> mPostEnrollDone = false;
+
+    // The Goodix operation the framework started, to restart it when the TA ignores it
+    enum class GoodixOperation { NONE, ENROLL, AUTHENTICATE };
+    std::mutex mGoodixLock;
+    GoodixOperation mGoodixOperation = GoodixOperation::NONE;
+    hw_auth_token_t mGoodixEnrollToken;
+    uint64_t mGoodixOperationId = 0;
+    bool mGoodixImageSeen = false;
+    int mGoodixRestarts = 0;
 
     // static ndk::ScopedAStatus ErrorFilter(int32_t error);
     static Error VendorErrorFilter(int32_t error, int32_t* vendorCode);
     static AcquiredInfo VendorAcquiredFilter(int32_t info, int32_t* vendorCode);
 
     bool checkSensorLockout();
+    void resetGoodixOperation();
+    void finishGoodixEnrollment();
+    void setGoodixOperation(GoodixOperation operation);
+    bool checkGoodixOperation(const fingerprint_msg_t* msg);
+    void restartGoodixOperation(GoodixOperation operation);
     void clearLockout(bool clearAttemptCounter);
     void startLockoutTimer(int64_t timeout);
     void lockoutTimerExpired();
