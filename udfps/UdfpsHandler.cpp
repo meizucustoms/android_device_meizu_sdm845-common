@@ -351,9 +351,212 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     std::thread mWorker;
 };
 
+/*
+ * The Goodix module (fingerprint.goodix.so) and its TA need some help to keep
+ * their operation in step with the framework.
+ */
 class GoodixUdfpsHandler : public MeizuUdfpsHandler {
   public:
     GoodixUdfpsHandler() : MeizuUdfpsHandler(true) {}
+
+    void cancel() {
+        setOperation(Operation::NONE);
+        MeizuUdfpsHandler::cancel();
+    }
+
+    void onEnroll(const hw_auth_token_t* hat, uint32_t gid) {
+        MeizuUdfpsHandler::onEnroll(hat, gid);
+        mPostEnrollPending = false;
+        mPostEnrollDone = false;
+        resetOperation();
+        {
+            std::lock_guard<std::mutex> lock(mOperationLock);
+            mEnrollToken = *hat;
+            mGid = gid;
+            mRestarts = 0;
+        }
+        setOperation(Operation::ENROLL);
+    }
+
+    void onAuthenticate(uint64_t operationId, uint32_t gid) {
+        MeizuUdfpsHandler::onAuthenticate(operationId, gid);
+        finishEnrollment();
+        resetOperation();
+        {
+            std::lock_guard<std::mutex> lock(mOperationLock);
+            mOperationId = operationId;
+            mGid = gid;
+            mRestarts = 0;
+        }
+        setOperation(Operation::AUTHENTICATE);
+    }
+
+    bool onNotify(const fingerprint_msg_t* msg) {
+        if (checkOperation(msg)) {
+            return true;
+        }
+
+        switch (msg->type) {
+            case FINGERPRINT_ERROR:
+                if (mResetting && msg->data.error == FINGERPRINT_ERROR_CANCELED) {
+                    LOG(DEBUG) << "Dropping the error of the operation reset";
+                    return true;
+                }
+                setOperation(Operation::NONE);
+                break;
+            case FINGERPRINT_TEMPLATE_ENROLLING:
+                if (msg->data.enroll.samples_remaining == 0) {
+                    mPostEnrollPending = true;
+                    setOperation(Operation::NONE);
+                    queue(Action::HBM_OFF);
+                }
+                break;
+            case FINGERPRINT_AUTHENTICATED:
+                if (msg->data.authenticated.finger.fid != 0) {
+                    setOperation(Operation::NONE);
+                }
+                break;
+            default:
+                break;
+        }
+        return false;
+    }
+
+    bool onRevokeChallenge() {
+        mPostEnrollPending = false;
+        return mPostEnrollDone.exchange(false);
+    }
+
+  private:
+    enum class Operation { NONE, ENROLL, AUTHENTICATE };
+
+    /*
+     * The module only returns to OPERATION_NONE on cancel. After an operation
+     * that ended on its own (match, finished enrollment) the next enroll or
+     * authenticate keeps the old operation in the TA: enrolling matches instead
+     * and authenticating after an enrollment never succeeds until something
+     * cancels. Cancel first; its CANCELED error is reported synchronously and
+     * is not meant for the framework.
+     */
+    void resetOperation() {
+        mResetting = true;
+        mDevice->cancel(mDevice);
+        mResetting = false;
+    }
+
+    /*
+     * After an enrollment the TA rejects every authentication image with
+     * GF_ERROR_BAD_PARAMS until post_enroll, which the module drops silently.
+     * The framework only revokes the challenge once the keyguard authentication
+     * that follows the enrollment has ended, so finish the enrollment before
+     * it. The TA ignores post_enroll while the finished enrollment is still its
+     * operation, so reset the operation first.
+     */
+    void finishEnrollment() {
+        if (!mPostEnrollPending.exchange(false)) {
+            return;
+        }
+
+        LOG(INFO) << "Finishing the enrollment before authenticating";
+        resetOperation();
+        mDevice->post_enroll(mDevice);
+        mPostEnrollDone = true;
+    }
+
+    void setOperation(Operation operation) {
+        std::lock_guard<std::mutex> lock(mOperationLock);
+        mOperation = operation;
+        mImageSeen = false;
+    }
+
+    /*
+     * The TA sometimes keeps the previous operation although it accepted the
+     * new one, until something cancels it again: an enrollment then matches
+     * every touch, and an authentication after an enrollment rejects every
+     * image with GF_ERROR_BAD_PARAMS, which the module drops, so the finger
+     * only leaves again (vendor acquired 3) without any result. Cancel and
+     * start the operation again then, like a user who backs out and retries,
+     * instead of reporting failed attempts. Returns whether the message must
+     * not reach the framework.
+     */
+    bool checkOperation(const fingerprint_msg_t* msg) {
+        Operation restart = Operation::NONE;
+        bool drop = false;
+        {
+            std::lock_guard<std::mutex> lock(mOperationLock);
+            switch (mOperation) {
+                case Operation::ENROLL:
+                    if (msg->type == FINGERPRINT_AUTHENTICATED) {
+                        drop = true;
+                        restart = Operation::ENROLL;
+                    }
+                    break;
+                case Operation::AUTHENTICATE:
+                    if (msg->type == FINGERPRINT_AUTHENTICATED ||
+                        (msg->type == FINGERPRINT_ACQUIRED &&
+                         msg->data.acquired.acquired_info < FINGERPRINT_ACQUIRED_VENDOR_BASE)) {
+                        mImageSeen = true;
+                    } else if (msg->type == FINGERPRINT_ACQUIRED &&
+                               msg->data.acquired.acquired_info ==
+                                       FINGERPRINT_ACQUIRED_VENDOR_BASE + 3) {
+                        if (!mImageSeen) {
+                            restart = Operation::AUTHENTICATE;
+                        }
+                        mImageSeen = false;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if (restart != Operation::NONE && mRestarts++ >= 3) {
+                restart = Operation::NONE;
+            }
+        }
+
+        if (restart != Operation::NONE) {
+            LOG(INFO) << "TA ignored the "
+                      << (restart == Operation::ENROLL ? "enrollment" : "authentication")
+                      << ", restarting it";
+            /* Not from the module callback thread, which holds the module lock */
+            std::thread(&GoodixUdfpsHandler::restartOperation, this, restart).detach();
+        }
+        return drop;
+    }
+
+    void restartOperation(Operation operation) {
+        hw_auth_token_t token;
+        uint64_t operationId;
+        uint32_t gid;
+        {
+            std::lock_guard<std::mutex> lock(mOperationLock);
+            if (mOperation != operation) {
+                return;
+            }
+            token = mEnrollToken;
+            operationId = mOperationId;
+            gid = mGid;
+            mImageSeen = false;
+        }
+
+        resetOperation();
+        if (operation == Operation::ENROLL) {
+            mDevice->enroll(mDevice, &token, gid, 60);
+        } else {
+            mDevice->authenticate(mDevice, operationId, gid);
+        }
+    }
+
+    std::atomic<bool> mResetting = false;
+    std::atomic<bool> mPostEnrollPending = false;
+    std::atomic<bool> mPostEnrollDone = false;
+
+    std::mutex mOperationLock;
+    Operation mOperation = Operation::NONE;
+    hw_auth_token_t mEnrollToken = {};
+    uint64_t mOperationId = 0;
+    uint32_t mGid = 0;
+    bool mImageSeen = false;
+    int mRestarts = 0;
 };
 
 static UdfpsHandler* create() {

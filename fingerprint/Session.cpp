@@ -44,7 +44,9 @@ ndk::ScopedAStatus Session::generateChallenge() {
 
 ndk::ScopedAStatus Session::revokeChallenge(int64_t challenge) {
     ALOGI("revokeChallenge: %ld", challenge);
-    mDevice->post_enroll(mDevice);
+    if (!mUdfpsHandler || !mUdfpsHandler->onRevokeChallenge()) {
+        mDevice->post_enroll(mDevice);
+    }
     mCb->onChallengeRevoked(challenge);
 
     return ndk::ScopedAStatus::ok();
