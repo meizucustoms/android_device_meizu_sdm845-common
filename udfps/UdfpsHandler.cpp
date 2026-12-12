@@ -318,9 +318,19 @@ class GoodixUdfpsHandler : public MeizuUdfpsHandler {
   public:
     GoodixUdfpsHandler() : MeizuUdfpsHandler(true) {}
 
+    void onFingerUp() {
+        /* Told already, see releaseFinger() */
+        if (mFingerDown.exchange(false)) {
+            queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
+        }
+        queue(Action::HBM_OFF);
+    }
+
+    void onAuthenticationSucceeded() { releaseFinger(); }
+
     void cancel() {
         setOperation(Operation::NONE);
-        MeizuUdfpsHandler::cancel();
+        releaseFinger();
     }
 
     void onEnroll(const hw_auth_token_t* hat, uint32_t gid) {
@@ -367,7 +377,7 @@ class GoodixUdfpsHandler : public MeizuUdfpsHandler {
                 if (msg->data.enroll.samples_remaining == 0) {
                     mPostEnrollPending = true;
                     setOperation(Operation::NONE);
-                    queue(Action::HBM_OFF);
+                    releaseFinger();
                 }
                 break;
             case FINGERPRINT_AUTHENTICATED:
@@ -388,6 +398,14 @@ class GoodixUdfpsHandler : public MeizuUdfpsHandler {
 
   private:
     enum class Operation { NONE, ENROLL, AUTHENTICATE };
+
+    /* The TA takes the next operation only after a finger up, which the framework drops */
+    void releaseFinger() {
+        if (mFingerDown.exchange(false)) {
+            queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
+        }
+        queue(Action::HBM_OFF);
+    }
 
     /* The TA keeps an operation that ended on its own until it is cancelled */
     void resetOperation() {
