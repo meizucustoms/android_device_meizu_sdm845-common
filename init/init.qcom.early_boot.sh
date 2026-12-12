@@ -149,6 +149,18 @@ else
     setprop ro.vendor.alarm_boot false
 fi
 
+# Panels 0x10 and 0x11 come with a Goodix fingerprint sensor, the others with
+# a Synaptics one. Opening the wrong fingerprint module breaks the right one.
+lcd_id=`cat /proc/mz_info/lcd_id` 2> /dev/null
+case "$((lcd_id & 0xff))" in
+    16 | 17)
+        setprop vendor.fingerprint.module goodix
+        ;;
+    *)
+        setprop vendor.fingerprint.module syna
+        ;;
+esac
+
 # Copy GPU frequencies to vendor property
 if [ -f /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies ]; then
     gpu_freq=`cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies` 2> /dev/null

@@ -26,6 +26,7 @@ namespace aidl::android::hardware::biometrics::fingerprint {
         return FingerprintHalProperties::_NAME_(std::get<_T_>(v)); \
     }
 
+CREATE_GETTER_SETTER_WRAPPER(module, OptString)
 CREATE_GETTER_SETTER_WRAPPER(type, OptString)
 CREATE_GETTER_SETTER_WRAPPER(sensor_id, OptInt32)
 CREATE_GETTER_SETTER_WRAPPER(sensor_location, OptString)
@@ -38,6 +39,7 @@ CREATE_GETTER_SETTER_WRAPPER(control_illumination, OptBool)
 // Name, Getter, Setter, Parser and default value
 #define NGS(_NAME_) #_NAME_, _NAME_##Getter, _NAME_##Setter
 static Config::Data configData[] = {
+        {NGS(module), &Config::parseString, ""},
         {NGS(type), &Config::parseString, ""},
         {NGS(sensor_id), &Config::parseInt32, "0"},
         {NGS(sensor_location), &Config::parseString, ""},

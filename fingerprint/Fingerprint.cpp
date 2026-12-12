@@ -11,12 +11,9 @@
 #include <fingerprint.sysprop.h>
 #include "util/Util.h"
 
-#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
-
-#include <vector>
 
 using ::android::base::SetProperty;
 
@@ -35,24 +32,7 @@ typedef struct fingerprint_hal {
     const char* class_name;
 } fingerprint_hal_t;
 
-/* Panels with lcd_id 0x10/0x11 have a Goodix sensor, the rest Synaptics */
-static std::vector<fingerprint_hal_t> getModules() {
-    std::string lcdId;
-    unsigned int id = 0;
-
-    if (::android::base::ReadFileToString("/proc/mz_info/lcd_id", &lcdId) &&
-        sscanf(lcdId.c_str(), "0x%x", &id) == 1) {
-        id &= 0xff;
-        if (id == 0x10 || id == 0x11) {
-            ALOGI("lcd_id 0x%x: Goodix sensor", id);
-            return {{"goodix"}};
-        }
-    } else {
-        ALOGW("Can't read the panel id, assuming a Synaptics sensor");
-    }
-
-    return {{"syna"}};
-}
+static const fingerprint_hal_t kModules[] = {{"goodix"}, {"syna"}};
 
 }  // namespace
 
@@ -65,7 +45,12 @@ Fingerprint::Fingerprint(std::shared_ptr<FingerprintConfig> config) : mConfig(st
     if (mDevice) {
         ALOGI("fingerprint HAL already opened");
     } else {
-        for (auto& [module] : getModules()) {
+        std::string configModule = mConfig->get<std::string>("module");
+        for (auto& [module] : kModules) {
+            if (!configModule.empty() && configModule != module) {
+                continue;
+            }
+
             std::string class_name;
             std::string class_module_id;
 
