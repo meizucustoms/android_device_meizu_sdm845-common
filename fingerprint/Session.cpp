@@ -6,8 +6,6 @@
 
 #include <thread>
 
-#include <android-base/properties.h>
-
 #include "Legacy2Aidl.h"
 #include "Session.h"
 
@@ -31,15 +29,12 @@ Session::Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler, int u
       mCb(cb),
       mUdfpsHandler(udfpsHandler) {
     mDeathRecipient = AIBinder_DeathRecipient_new(onClientDeath);
-    mIsGoodix = ::android::base::GetProperty("persist.vendor.sys.fp.vendor", "") == "goodix";
 
     auto path = std::format("/data/vendor_de/{}/fpdata/", userId);
     mDevice->set_active_group(mDevice, mUserId, path.c_str());
 }
 
 ndk::ScopedAStatus Session::generateChallenge() {
-    mPostEnrollPending = false;
-    mPostEnrollDone = false;
     uint64_t challenge = mDevice->pre_enroll(mDevice);
     ALOGI("generateChallenge: %ld", challenge);
     mCb->onChallengeGenerated(challenge);
@@ -49,8 +44,7 @@ ndk::ScopedAStatus Session::generateChallenge() {
 
 ndk::ScopedAStatus Session::revokeChallenge(int64_t challenge) {
     ALOGI("revokeChallenge: %ld", challenge);
-    mPostEnrollPending = false;
-    if (!mPostEnrollDone.exchange(false)) {
+    if (!mUdfpsHandler || !mUdfpsHandler->onRevokeChallenge()) {
         mDevice->post_enroll(mDevice);
     }
     mCb->onChallengeRevoked(challenge);
@@ -63,15 +57,8 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
     hw_auth_token_t authToken;
     translate(hat, authToken);
     if (mUdfpsHandler) {
-        mUdfpsHandler->onEnroll();
+        mUdfpsHandler->onEnroll(&authToken, mUserId);
     }
-    resetGoodixOperation();
-    if (mIsGoodix) {
-        std::lock_guard<std::mutex> lock(mGoodixLock);
-        mGoodixEnrollToken = authToken;
-        mGoodixRestarts = 0;
-    }
-    setGoodixOperation(GoodixOperation::ENROLL);
     int error = mDevice->enroll(mDevice, &authToken, mUserId, 60);
     if (error) {
         ALOGE("enroll failed: %d", error);
@@ -86,16 +73,8 @@ ndk::ScopedAStatus Session::authenticate(int64_t operationId,
                                          std::shared_ptr<ICancellationSignal>* out) {
     checkSensorLockout();
     if (mUdfpsHandler) {
-        mUdfpsHandler->onAuthenticate();
+        mUdfpsHandler->onAuthenticate(operationId, mUserId);
     }
-    finishGoodixEnrollment();
-    resetGoodixOperation();
-    if (mIsGoodix) {
-        std::lock_guard<std::mutex> lock(mGoodixLock);
-        mGoodixOperationId = operationId;
-        mGoodixRestarts = 0;
-    }
-    setGoodixOperation(GoodixOperation::AUTHENTICATE);
     int error = mDevice->authenticate(mDevice, operationId, mUserId);
     if (error) {
         ALOGE("authenticate failed: %d", error);
@@ -221,7 +200,6 @@ ndk::ScopedAStatus Session::cancel() {
         mUdfpsHandler->cancel();
     }
 
-    setGoodixOperation(GoodixOperation::NONE);
     int ret = mDevice->cancel(mDevice);
 
     if (ret == 0) {
@@ -327,117 +305,6 @@ bool Session::checkSensorLockout() {
     return false;
 }
 
-/*
- * The Goodix HAL only returns to OPERATION_NONE on cancel. After an operation
- * that ended on its own (match, finished enrollment) the next enroll or
- * authenticate keeps the old operation in the TA: enrolling matches instead
- * and authenticating after an enrollment never succeeds until something
- * cancels. Cancel first; its CANCELED error is reported synchronously and is
- * not meant for the framework.
- */
-void Session::resetGoodixOperation() {
-    if (!mIsGoodix) return;
-
-    mDropCancelError = true;
-    mDevice->cancel(mDevice);
-    mDropCancelError = false;
-}
-
-/*
- * After an enrollment the Goodix TA rejects every authentication image with
- * GF_ERROR_BAD_PARAMS until post_enroll, which the HAL drops silently. The
- * framework only revokes the challenge once the keyguard authentication that
- * follows the enrollment has ended, so finish the enrollment before it. The
- * TA ignores post_enroll while the finished enrollment is still its
- * operation, so reset the operation first.
- */
-void Session::finishGoodixEnrollment() {
-    if (!mIsGoodix || !mPostEnrollPending.exchange(false)) return;
-
-    ALOGI("Finishing the enrollment before authenticating");
-    resetGoodixOperation();
-    mDevice->post_enroll(mDevice);
-    mPostEnrollDone = true;
-}
-
-void Session::setGoodixOperation(GoodixOperation operation) {
-    if (!mIsGoodix) return;
-
-    std::lock_guard<std::mutex> lock(mGoodixLock);
-    mGoodixOperation = operation;
-    mGoodixImageSeen = false;
-}
-
-/*
- * The Goodix TA sometimes keeps the previous operation although it accepted the new one, until
- * something cancels it again: an enrollment then matches every touch, and an authentication
- * after an enrollment rejects every image with GF_ERROR_BAD_PARAMS, which the HAL drops, so the
- * finger only leaves again (vendor acquired 3) without any result. Cancel and start the operation
- * again then, like a user who backs out and retries, instead of reporting failed attempts.
- * Returns whether the message must not reach the framework.
- */
-bool Session::checkGoodixOperation(const fingerprint_msg_t* msg) {
-    if (!mIsGoodix) return false;
-
-    GoodixOperation restart = GoodixOperation::NONE;
-    bool drop = false;
-    {
-        std::lock_guard<std::mutex> lock(mGoodixLock);
-        switch (mGoodixOperation) {
-            case GoodixOperation::ENROLL:
-                if (msg->type == FINGERPRINT_AUTHENTICATED) {
-                    drop = true;
-                    restart = GoodixOperation::ENROLL;
-                }
-                break;
-            case GoodixOperation::AUTHENTICATE:
-                if (msg->type == FINGERPRINT_AUTHENTICATED ||
-                    (msg->type == FINGERPRINT_ACQUIRED &&
-                     msg->data.acquired.acquired_info < FINGERPRINT_ACQUIRED_VENDOR_BASE)) {
-                    mGoodixImageSeen = true;
-                } else if (msg->type == FINGERPRINT_ACQUIRED &&
-                           msg->data.acquired.acquired_info ==
-                                   FINGERPRINT_ACQUIRED_VENDOR_BASE + 3) {
-                    if (!mGoodixImageSeen) restart = GoodixOperation::AUTHENTICATE;
-                    mGoodixImageSeen = false;
-                }
-                break;
-            default:
-                break;
-        }
-        if (restart != GoodixOperation::NONE && mGoodixRestarts++ >= 3) {
-            restart = GoodixOperation::NONE;
-        }
-    }
-
-    if (restart != GoodixOperation::NONE) {
-        ALOGI("Goodix TA ignored the %s, restarting it",
-              restart == GoodixOperation::ENROLL ? "enrollment" : "authentication");
-        // Not from the HAL callback thread, which holds the HAL lock
-        std::thread(&Session::restartGoodixOperation, this, restart).detach();
-    }
-    return drop;
-}
-
-void Session::restartGoodixOperation(GoodixOperation operation) {
-    hw_auth_token_t token;
-    uint64_t operationId;
-    {
-        std::lock_guard<std::mutex> lock(mGoodixLock);
-        if (mGoodixOperation != operation) return;
-        token = mGoodixEnrollToken;
-        operationId = mGoodixOperationId;
-        mGoodixImageSeen = false;
-    }
-
-    resetGoodixOperation();
-    if (operation == GoodixOperation::ENROLL) {
-        mDevice->enroll(mDevice, &token, mUserId, 60);
-    } else {
-        mDevice->authenticate(mDevice, operationId, mUserId);
-    }
-}
-
 void Session::clearLockout(bool clearAttemptCounter) {
     mLockoutTracker.reset(clearAttemptCounter);
     mCb->onLockoutCleared();
@@ -462,16 +329,11 @@ void Session::lockoutTimerExpired() {
 
 void Session::notify(const fingerprint_msg_t* msg) {
     // const uint64_t devId = reinterpret_cast<uint64_t>(mDevice);
-    if (checkGoodixOperation(msg)) {
+    if (mUdfpsHandler && mUdfpsHandler->onNotify(msg)) {
         return;
     }
     switch (msg->type) {
         case FINGERPRINT_ERROR: {
-            if (mDropCancelError && msg->data.error == FINGERPRINT_ERROR_CANCELED) {
-                ALOGD("Dropping the error of the operation reset");
-                break;
-            }
-            setGoodixOperation(GoodixOperation::NONE);
             int32_t vendorCode = 0;
             Error result = VendorErrorFilter(msg->data.error, &vendorCode);
             ALOGD("onError(%hhd, %d)", result, vendorCode);
@@ -495,13 +357,6 @@ void Session::notify(const fingerprint_msg_t* msg) {
         case FINGERPRINT_TEMPLATE_ENROLLING: {
             ALOGD("onEnrollResult(fid=%d, gid=%d, rem=%d)", msg->data.enroll.finger.fid,
                   msg->data.enroll.finger.gid, msg->data.enroll.samples_remaining);
-            if (msg->data.enroll.samples_remaining == 0) {
-                mPostEnrollPending = true;
-                setGoodixOperation(GoodixOperation::NONE);
-                if (mUdfpsHandler) {
-                    mUdfpsHandler->onEnrollmentFinished();
-                }
-            }
             mCb->onEnrollmentProgress(msg->data.enroll.finger.fid,
                                       msg->data.enroll.samples_remaining);
         } break;
@@ -516,7 +371,6 @@ void Session::notify(const fingerprint_msg_t* msg) {
             ALOGD("onAuthenticated(fid=%d, gid=%d)", msg->data.authenticated.finger.fid,
                   msg->data.authenticated.finger.gid);
             if (msg->data.authenticated.finger.fid != 0) {
-                setGoodixOperation(GoodixOperation::NONE);
                 const hw_auth_token_t hat = msg->data.authenticated.hat;
                 HardwareAuthToken authToken;
                 translate(hat, authToken);

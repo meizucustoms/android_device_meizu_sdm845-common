@@ -197,7 +197,8 @@ TARGET_BOARD_FASTBOOT_INFO_FILE := $(LOCAL_PATH)/fastboot-info.txt
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.meizu
+    android.hardware.biometrics.fingerprint-service.meizu \
+    libudfpshandler
 
 $(call soong_config_set,qtidisplay,udfps,true)
 $(call soong_config_set,surfaceflinger,udfps_lib,//device/meizu/sdm845-common:libudfps_extension.meizu)

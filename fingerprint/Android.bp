@@ -16,7 +16,6 @@ cc_binary {
         "Fingerprint.cpp",
         "FingerprintConfig.cpp",
         "LockoutTracker.cpp",
-        "MeizuUdfpsHandler.cpp",
         "Session.cpp",
         "service.cpp",
     ],
@@ -38,9 +37,10 @@ cc_binary {
     ],
     static_libs: [
         "libandroid.hardware.biometrics.fingerprint.meizu.Props",
+        "libudfpshandlerfactory",
     ],
     vendor: true,
-    header_libs: ["libhardware_headers"],
+    header_libs: ["meizufingerprint_headers"],
 }
 
 sysprop_library {
@@ -48,6 +48,21 @@ sysprop_library {
     srcs: ["fingerprint.sysprop"],
     property_owner: "Vendor",
     vendor: true,
+}
+
+cc_library_static {
+    name: "libudfpshandlerfactory",
+    srcs: ["UdfpsHandler.cpp"],
+    vendor: true,
+    header_libs: ["meizufingerprint_headers"],
+}
+
+cc_library_headers {
+    name: "meizufingerprint_headers",
+    export_include_dirs: ["include"],
+    vendor: true,
+    header_libs: ["libhardware_headers"],
+    export_header_lib_headers: ["libhardware_headers"],
 }
 
 cc_library_static {
