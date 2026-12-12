@@ -23,6 +23,7 @@ class UdfpsHandler {
     virtual void onAcquired(int32_t result, int32_t vendorCode) {};
     virtual void onAuthenticationSucceeded() {};
     virtual void onAuthenticationFailed() {};
+    virtual void onEnrollmentFinished() {};
     virtual void cancel() {};
 };
 

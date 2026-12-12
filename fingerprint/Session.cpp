@@ -498,6 +498,9 @@ void Session::notify(const fingerprint_msg_t* msg) {
             if (msg->data.enroll.samples_remaining == 0) {
                 mPostEnrollPending = true;
                 setGoodixOperation(GoodixOperation::NONE);
+                if (mUdfpsHandler) {
+                    mUdfpsHandler->onEnrollmentFinished();
+                }
             }
             mCb->onEnrollmentProgress(msg->data.enroll.finger.fid,
                                       msg->data.enroll.samples_remaining);

@@ -166,8 +166,10 @@ class MeizuUdfpsHandler : public UdfpsHandler {
     void onAuthenticate() { mEnrolling = false; }
 
     void onFingerUp() {
-        mFingerDown = false;
-        queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
+        /* Goodix may have been told already, see releaseFinger() */
+        if (mFingerDown.exchange(false) || !mNotifyAfterHbm) {
+            queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
+        }
         queue(Action::HBM_OFF);
     }
 
@@ -175,13 +177,29 @@ class MeizuUdfpsHandler : public UdfpsHandler {
      * Once the session is over the framework drops onPointerUp ("received
      * during client: null"), so don't wait for it to switch HBM off.
      */
-    void onAuthenticationSucceeded() { queue(Action::HBM_OFF); }
+    void onAuthenticationSucceeded() { releaseFinger(); }
 
     void onAuthenticationFailed() { queue(Action::HBM_OFF); }
 
-    void cancel() { queue(Action::HBM_OFF); }
+    void onEnrollmentFinished() { releaseFinger(); }
+
+    void cancel() { releaseFinger(); }
 
   private:
+    /*
+     * The Goodix TA keeps the finished operation until it sees the finger
+     * leave, and only then takes the next enrollment or authentication, so
+     * the first touch of the next one went to the old one. The framework
+     * doesn't report the finger up once the operation is over, so tell the
+     * TA right away.
+     */
+    void releaseFinger() {
+        if (mNotifyAfterHbm && mFingerDown.exchange(false)) {
+            queue(Action::NOTIFY, NOTIFY_FINGER_REMOVED);
+        }
+        queue(Action::HBM_OFF);
+    }
+
     enum class Action { NOTIFY, HBM_ON, HBM_WAIT, SETTLE, HBM_OFF, QUIT };
     struct Work {
         Action action;
