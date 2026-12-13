@@ -48,6 +48,9 @@ ro.ril.oem.meid                u:object_r:vendor_deviceid_prop:s0
 # Sensors
 persist.sensor.sardisable  u:object_r:sensors_prop:s0
 
+# TEE
+sys.listeners.registered   u:object_r:vendor_tee_listener_prop:s0
+
 # Thermal
 persist.sys.thermal.       u:object_r:thermal_engine_prop:s0
 persist.thermal.config     u:object_r:thermal_engine_prop:s0
