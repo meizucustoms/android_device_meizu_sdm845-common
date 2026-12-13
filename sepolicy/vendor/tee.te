@@ -1,2 +1,5 @@
 allow tee fingerprint_data_file:dir create_dir_perms;
 allow tee fingerprint_data_file:file create_file_perms;
+
+# The Synaptics TA stores the templates through qseecomd, which lists /data
+allow tee system_data_root_file:dir r_dir_perms;
