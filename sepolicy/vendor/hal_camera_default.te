@@ -19,3 +19,5 @@ userdebug_or_eng(`
   get_prop(hal_camera_default, camera_dbg_prop)
   get_prop(hal_camera_default, sensors_dbg_prop)
 ')
+
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
