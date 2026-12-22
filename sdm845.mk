@@ -185,6 +185,9 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.allocator@1.0-service \
     vendor.qti.hardware.memtrack-service
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/qdcm_calib_data_sofef00m_amoled_fhd+_cmd_mode_dsi_panel.xml:$(TARGET_COPY_OUT_VENDOR)/etc/qdcm_calib_data_sofef00m_amoled_fhd+_cmd_mode_dsi_panel.xml
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
@@ -259,7 +262,7 @@ PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.meizu \
     vendor.lineage.livedisplay-service.sdm
 
-# Panel color modes come from the Meizu service, QDCM only has eye care levels
+# Panel color modes come from the Meizu service, QDCM only tags the gamuts
 $(call soong_config_set,livedisplay_sdm,enable_dm,false)
 
 # Media
