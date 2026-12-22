@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<!--
+
+  SPDX-FileCopyrightText: The LineageOS Project
+  SPDX-License-Identifier: Apache-2.0
+
+-->
+<!--
+  The panel applies the gamut of the selected LiveDisplay mode itself, so
+  these modes carry no calibration and only tell SurfaceFlinger which
+  gamuts the display can show.
+-->
+<Calib_Data>
+    <Disp_Modes NumModes="2" DefaultMode="0">
+        <Mode ModeID="0" DisplayID="0" IsDefaultMode="0" IsAppMode="0" Name="hal_srgb" NumOfFeatures="0" WhitePoint="0" EValue="255" BValue="100" RValue="100" DynamicRange="sdr" ColorGamut="srgb" PictureQuality="standard">
+        </Mode>
+        <Mode ModeID="1" DisplayID="0" IsDefaultMode="0" IsAppMode="0" Name="hal_dci_p3" NumOfFeatures="0" WhitePoint="0" EValue="255" BValue="100" RValue="100" DynamicRange="sdr" ColorGamut="dcip3" PictureQuality="standard">
+        </Mode>
+    </Disp_Modes>
+</Calib_Data>
