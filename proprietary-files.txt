@@ -671,7 +671,7 @@ vendor/lib64/libswvdec.so|ae1f55c7094e2a006e28dcfb0f2b9c32634fb849
 # Peripheral manager - from Xiaomi/beryllium/beryllium:10/QKQ1.190828.002/V12.0.3.0.QEJMIXM:user/release-keys
 vendor/bin/pm-proxy|ee93ea32e23879e1bf213fb62253738d7559bb97
 vendor/bin/pm-service|5ce89fb681068616d4c797a25736706971ce4e59|c96a4bc7bb6e56a08ea84d99b790bbd5ee8c47dc
-vendor/lib64/libperipheral_client.so|9475db86b218e2fd3b788993ff42cb79b7197c21
+vendor/lib64/libperipheral_client.so;RECOVERY_AVAILABLE|9475db86b218e2fd3b788993ff42cb79b7197c21
 vendor/lib64/libspcom.so|d4d8259cf0fb911203884b047e56313de231af6a
 
 # Power-off alarm - from lge/caymanslm/caymanslm:12/SKQ1.211103.001/231250317a5f6:user/release-keys
@@ -684,35 +684,35 @@ vendor/lib64/vendor.qti.hardware.alarm@1.0.so|74675e4f720d75db031a0db4ca21463ebd
 
 # QMI - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
 system_ext/etc/permissions/qti_permissions.xml|e6ff4572352b1a4f91b6b9d7cbb1cad9924410a0
-vendor/bin/irsc_util|c2cb91666e88000df258730cd4a0a81a207a2704
+vendor/bin/irsc_util;RECOVERY_AVAILABLE|c2cb91666e88000df258730cd4a0a81a207a2704
 vendor/etc/sec_config|9114ff721c1b6c5a2d9e3fb8c93a215685f1f7df
 vendor/lib/libdiag.so|c6f01ca626022999908475e8dd83aa0367111885
 vendor/lib/libdsutils.so|f5baa2c6ef2e3845fd948cdbac8edad629b3c5ea
-vendor/lib/libidl.so|766a221129a8e5558ec13d8fb1cdc4577f7b10ba
+vendor/lib/libidl.so;RECOVERY_AVAILABLE|766a221129a8e5558ec13d8fb1cdc4577f7b10ba
 vendor/lib/libqcmaputils.so|9a4787a5908be14ddf65fd5e633e5332cec5b2f4
 vendor/lib/libqmi.so|1003a02d1f20a388f19d3a62a924b6a0cb297852
-vendor/lib/libqmi_cci.so|e8017fddc163ea5bdd1f7bb92c5db5c02b2d05e6
+vendor/lib/libqmi_cci.so;RECOVERY_AVAILABLE|e8017fddc163ea5bdd1f7bb92c5db5c02b2d05e6
 vendor/lib/libqmi_client_helper.so|fff8df2704a5b2d889382c71eec21a7153f2a4e2
 vendor/lib/libqmi_client_qmux.so|9d49b4e43194d5351578ffc79f3b670ad8148cea
-vendor/lib/libqmi_common_so.so|debcc5644bd7b459f98b3e743db694938c791b1a
-vendor/lib/libqmi_csi.so|f894b371222abc94d759bb0260bcb44f3b067bee
-vendor/lib/libqmi_encdec.so|42f1d3da38170a5a69edaeb459db8425f455c625
-vendor/lib/libqmiservices.so|4b8aece94c02b56474b6044e4bdef749a4d91822
+vendor/lib/libqmi_common_so.so;RECOVERY_AVAILABLE|debcc5644bd7b459f98b3e743db694938c791b1a
+vendor/lib/libqmi_csi.so;RECOVERY_AVAILABLE|f894b371222abc94d759bb0260bcb44f3b067bee
+vendor/lib/libqmi_encdec.so;RECOVERY_AVAILABLE|42f1d3da38170a5a69edaeb459db8425f455c625
+vendor/lib/libqmiservices.so;RECOVERY_AVAILABLE|4b8aece94c02b56474b6044e4bdef749a4d91822
 vendor/lib64/libdiag.so|e310c29ca02dbfe6d07fce8f9fefc01eafd23594
 vendor/lib64/libdsi_netctrl.so|acf50fa15603256b1a5caa10d21adfd1a8d81aaa
 vendor/lib64/libdsutils.so|4815422d4f67a2bfc86c5ca28c7fafb37e02a379
-vendor/lib64/libidl.so|485534cc8019d0a07b89b997fbf2eb88db29190f
+vendor/lib64/libidl.so;RECOVERY_AVAILABLE|485534cc8019d0a07b89b997fbf2eb88db29190f
 vendor/lib64/libqcmaputils.so|5d12382be7692459d47a172cc5913da3698de78b
 vendor/lib64/libqdi.so|63a161fb72483bb817fe6c76ad5f9c168ed2e9d2
 vendor/lib64/libqdp.so|6160579f22bb2f812768397370e564d2f6789fbc
 vendor/lib64/libqmi.so|fe5d8d164e844657511aee7a8d3f48d62ae3b8fd
-vendor/lib64/libqmi_cci.so|d35ef8e2412cb7f88887035a02ac83a10ebeaf1f
+vendor/lib64/libqmi_cci.so;RECOVERY_AVAILABLE|d35ef8e2412cb7f88887035a02ac83a10ebeaf1f
 vendor/lib64/libqmi_client_helper.so|ceaf386f300bafd2d8bc71d4dc2255ad13311986
 vendor/lib64/libqmi_client_qmux.so|3ec23f377161bb287625e52714190faa6ddf2e1e
-vendor/lib64/libqmi_common_so.so|13364998f37a22ed9b526af9afe899ba27ea8150
-vendor/lib64/libqmi_csi.so|151585196b08a2b42389dab1461314ba0c4844a1
-vendor/lib64/libqmi_encdec.so|acfff1a63cbf216f7349e55668bef9d4eb2e1f00
-vendor/lib64/libqmiservices.so|5b62adefda77de5e3e4b7b1d2db8a87ebdc54b23
+vendor/lib64/libqmi_common_so.so;RECOVERY_AVAILABLE|13364998f37a22ed9b526af9afe899ba27ea8150
+vendor/lib64/libqmi_csi.so;RECOVERY_AVAILABLE|151585196b08a2b42389dab1461314ba0c4844a1
+vendor/lib64/libqmi_encdec.so;RECOVERY_AVAILABLE|acfff1a63cbf216f7349e55668bef9d4eb2e1f00
+vendor/lib64/libqmiservices.so;RECOVERY_AVAILABLE|5b62adefda77de5e3e4b7b1d2db8a87ebdc54b23
 
 # RIL - from Nokia/Phoenix_00WW/PNX_sprout:11/RKQ1.200906.002/00WW_6_21F:user/release-keys
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk|5d0fe3593ef98ebd307d50e0c1a3b4857b607935
@@ -725,16 +725,16 @@ vendor/bin/adpl|4ee2aa7fb4363ddfcacf67800e61e5b68aedae20
 vendor/bin/hw/qcrild|3eea6728924507e6200a2a58c827bf1235eba28f
 vendor/bin/ks|e8619b61e72fd06156df4b4550524cef10481131
 vendor/bin/netmgrd|992c77d8e35527245e97fd1ff1aff16ef2ad0bc3
-vendor/bin/pd-mapper|66d35617c8bfbe43f369431d8c2cfdac4ed104de
+vendor/bin/pd-mapper;RECOVERY_AVAILABLE|66d35617c8bfbe43f369431d8c2cfdac4ed104de
 vendor/bin/port-bridge|412f33b02d2e7f8efd4867c6a149feecbef1218b
 vendor/bin/qrtr-cfg|9786455690d4b8e60681f40ebe61fc937d2cd713
 vendor/bin/qrtr-lookup|6342b6b636327c53258d0d54c9dd93e34a3da3f7
-vendor/bin/qrtr-ns|09cff0de46c5d4eb1cd7dfa5b5bdda015e9d7a75
+vendor/bin/qrtr-ns;RECOVERY_AVAILABLE|09cff0de46c5d4eb1cd7dfa5b5bdda015e9d7a75
 vendor/bin/qti|2b49b2b7772f77eec93ca72101e1800cbbccde94
-vendor/bin/rmt_storage|0692e204f61599c6972c72a51ba89226413047b2
+vendor/bin/rmt_storage;RECOVERY_AVAILABLE|0692e204f61599c6972c72a51ba89226413047b2
 vendor/bin/ssgqmigd|5769f2aef8fdf48f55b01e3d7d3d1aecb860d7e1
 vendor/bin/ssgtzd|b54ecee6dc4738b778d4c4cd7d1a6b768b706392
-vendor/bin/tftp_server|e37e449d8c842353cfae9f30756863f54c567e08
+vendor/bin/tftp_server;RECOVERY_AVAILABLE|e37e449d8c842353cfae9f30756863f54c567e08
 vendor/etc/data/dsi_config.xml|af970c55a0e16a1bb2c98df47ffc358ed774b240
 vendor/etc/data/netmgr_config.xml|be6da9590212c09e71ae7cb912746d5e56efe09e
 vendor/etc/init/dataadpl.rc|cd4907d9bfd438fe5f5c86f5d6cec590ac0bac2a
@@ -747,10 +747,10 @@ vendor/etc/init/vendor.qti.rmt_storage.rc|bc212c6353c2ded44ae4d759605fbbe55aa4fa
 vendor/etc/init/vendor.qti.tftp.rc|b27f188cbffba470a4510d50e46ff7c8446c22cb
 vendor/etc/ssg/ta_config.json|3c6e42e2f3c7bcf4d8f65854efefc4a8d9b27938
 vendor/etc/ssg/tz_whitelist.json|c0dc4f4cfee20db5993eb5142e362cba7dfaecd6
-vendor/lib/libmdmdetect.so|31b458e0d407dd774caba8bf01a687e655d3782d
+vendor/lib/libmdmdetect.so;RECOVERY_AVAILABLE|31b458e0d407dd774caba8bf01a687e655d3782d
 vendor/lib64/libconfigdb.so|f35292cd28ddd7264133b48cc1d51fafe3669c40
 vendor/lib64/liblqe.so|7da5f361b4f650d0546b3226b1063749bab3ad2e
-vendor/lib64/libmdmdetect.so|7d9594eaa6da36b1cf7a7f9ca9447c568dcb2f38
+vendor/lib64/libmdmdetect.so;RECOVERY_AVAILABLE|7d9594eaa6da36b1cf7a7f9ca9447c568dcb2f38
 vendor/lib64/libminkdescriptor.so|87320d1f4830bbe5472293e00901cc4a89ff8fed
 vendor/lib64/libnetmgr.so|776c44b186ed3e7fb99eccbb2159bbd273bc8b8a
 vendor/lib64/libnetmgr_common.so|9ea7b7af95a8adc36ddef2292b075b8c723e0500
@@ -762,8 +762,8 @@ vendor/lib64/libpdnotifier.so|d83c75a6c3833cd8379e05177a4f14191e15282c
 vendor/lib64/libqcbor.so|592298d12b4d35e6b63f44d207e50472f7370aa4
 vendor/lib64/libqcrilFramework.so|da3c0216ddad60f48b1fc90b31a6d6d1114e95be
 vendor/lib64/libqcrildatactl.so|b0cdd2916cf2e490440ebdb04c8965b24d210f1a
-vendor/lib64/libqrtr.so|6f7abe88e19e44f6b933de1cac0c7a3437318f04
-vendor/lib64/libqsocket.so|391748e46f7dbbf267dbc5a5c89f0d2a8b4fca4e
+vendor/lib64/libqrtr.so;RECOVERY_AVAILABLE|6f7abe88e19e44f6b933de1cac0c7a3437318f04
+vendor/lib64/libqsocket.so;RECOVERY_AVAILABLE|391748e46f7dbbf267dbc5a5c89f0d2a8b4fca4e
 vendor/lib64/libril-qc-hal-qmi.so|14dda5bc33440106c2d7eb9826549a0ec1aab5cf
 vendor/lib64/libril-qc-logger.so|ee79a6c722389ac5cec23348e6f484f093f38896
 vendor/lib64/libril-qc-ltedirectdisc.so|c278b3a5403b6c96019645663f21f583dfcee33d
@@ -918,7 +918,7 @@ vendor/lib64/libwvhidl.so|d75b7bc18f690827f94aaa8ee9c6e9a519cb5bc7|dc91b2f715acd
 vendor/lib64/mediadrm/libwvdrmengine.so|78115cd8fed3fdc0d2681df3c28cb1970de9a3c1|a9f0c0cab85170833e812ca24a9803b76058c485
 
 # WiFi
-vendor/bin/cnss-daemon|db5dc9a632534da4c05120f5475892658c051d96|31bb2b286bb2a91831acfb01202538440b4256fe
+vendor/bin/cnss-daemon;RECOVERY_AVAILABLE|db5dc9a632534da4c05120f5475892658c051d96|31bb2b286bb2a91831acfb01202538440b4256fe
 
 # WiFi Display (system) - from OnePlus/OnePlus9Pro_EEA/OnePlus9Pro:14/UKQ1.230924.001/R.1b54031-8e6e-42a35:user/release-keys
 system/framework/WfdCommon.jar;BOOT_JAR|a661c494d064b79a3f71579592411fada1ea232f
