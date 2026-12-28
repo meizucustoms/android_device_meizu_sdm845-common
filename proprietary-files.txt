@@ -871,9 +871,6 @@ vendor/lib64/libscveScan3D.so
 vendor/bin/thermal-engine
 vendor/etc/thermal-engine.conf
 vendor/etc/thermal.benchmark.conf
-vendor/etc/thermal.high.conf
-vendor/etc/thermal.low.conf
-vendor/etc/thermal.mid.conf
 vendor/lib/libthermalclient.so
 vendor/lib64/libthermalclient.so
 
